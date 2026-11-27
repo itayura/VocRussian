@@ -1,23 +1,122 @@
 // Privyetik Spaced Repetition System (SRS) & State Management
 
 (function () {
-  // Leitner system intervals in milliseconds
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  // Fallback box intervals (used for manual box promotions / legacy migration)
   const INTERVALS = {
-    1: 1 * 24 * 60 * 60 * 1000,   // Box 1: 1 day
-    2: 2 * 24 * 60 * 60 * 1000,   // Box 2: 2 days
-    3: 4 * 24 * 60 * 60 * 1000,   // Box 3: 4 days
-    4: 7 * 24 * 60 * 60 * 1000,   // Box 4: 7 days
-    5: 14 * 24 * 60 * 60 * 1000,  // Box 5: 14 days
+    1: 1 * DAY_MS,   // Box 1: 1 day
+    2: 2 * DAY_MS,   // Box 2: 2 days
+    3: 4 * DAY_MS,   // Box 3: 4 days
+    4: 7 * DAY_MS,   // Box 4: 7 days
+    5: 14 * DAY_MS,  // Box 5: 14 days
   };
+
+  // FSRS-5 adaptive scheduling constants (power forgetting curve, R(S,S) = 0.9)
+  const FSRS_DECAY = -0.5;
+  const FSRS_FACTOR = 19 / 81;
+  const FSRS_REQUEST_RETENTION = 0.9;
+  const FSRS_MAX_INTERVAL_DAYS = 365;
+  const FSRS_INITIAL_STABILITY = { 1: 1.0, 2: 1.5, 3: 2.4, 4: 5.0 };
+  const FSRS_INITIAL_DIFFICULTY = { 1: 7.2, 2: 6.2, 3: 5.0, 4: 3.6 };
+  const BOX_SEED_STABILITY = { 1: 1.0, 2: 2.4, 3: 5.0, 4: 10.0, 5: 21.0 };
+  const LEECH_LAPSE_THRESHOLD = 4;
+  const MAX_STREAK_FREEZES = 2;
 
   const DAILY_STREAK_XP = 20;
   const MAX_ACTIVITY_LOG_ENTRIES = 500;
 
   const STORAGE_KEYS = {
-    PROGRESS: "voc_russian_progress", // card status: box, nextReview, stats
+    PROGRESS: "voc_russian_progress", // card status: box, nextReview, fsrs, stats
     CUSTOM_WORDS: "voc_russian_custom", // custom words added by user
     GLOBAL_STATS: "voc_russian_stats", // streak, XP, correct/wrong counts, history logs
   };
+
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+  }
+
+  function stabilityToBox(days) {
+    if (days < 2) return 1;
+    if (days < 4.5) return 2;
+    if (days < 10) return 3;
+    if (days < 21) return 4;
+    return 5;
+  }
+
+  function formatIntervalDays(days) {
+    const rounded = Math.max(1, Math.round(days));
+    if (rounded < 30) return `${rounded}d`;
+    if (rounded < 335) return `${(rounded / 30).toFixed(1).replace(/\.0$/, "")}mo`;
+    return `${(rounded / 365).toFixed(1).replace(/\.0$/, "")}yr`;
+  }
+
+  function ensureFsrsState(prog) {
+    if (prog.fsrs && Number.isFinite(prog.fsrs.stability) && Number.isFinite(prog.fsrs.difficulty)) {
+      return prog.fsrs;
+    }
+    const reps = (prog.correctCount || 0) + (prog.wrongCount || 0);
+    const box = clamp(Math.round(Number(prog.box) || 1), 1, 5);
+    return {
+      stability: reps > 0 || box > 1 ? (BOX_SEED_STABILITY[box] || 1.0) : 0,
+      difficulty: 5.0,
+      reps: reps,
+      lapses: prog.wrongCount || 0,
+      lastReview: prog.updatedAt || null
+    };
+  }
+
+  function computeFsrsNext(prog, isCorrect, rating, now) {
+    const grade = !isCorrect ? 1 : (rating === "easy" ? 4 : (rating === "hard" ? 2 : 3));
+    const prev = ensureFsrsState(prog);
+    const hasPrior = prev.stability > 0 && (prev.reps > 0 || (prog.box || 1) > 1);
+
+    let stability;
+    let difficulty;
+    let lapses = prev.lapses || 0;
+    const reps = (prev.reps || 0) + 1;
+
+    if (!hasPrior) {
+      stability = FSRS_INITIAL_STABILITY[grade];
+      difficulty = FSRS_INITIAL_DIFFICULTY[grade];
+      if (grade === 1) lapses += 1;
+    } else {
+      const elapsedDays = prev.lastReview ? Math.max(0, (now - prev.lastReview) / DAY_MS) : prev.stability;
+      const retrievability = Math.pow(1 + FSRS_FACTOR * (elapsedDays / Math.max(0.1, prev.stability)), FSRS_DECAY);
+      // Difficulty mean-reverts gently toward 5.0
+      const rawD = prev.difficulty - 0.7 * (grade - 3);
+      difficulty = clamp(0.9 * rawD + 0.1 * 5.0, 1.0, 10.0);
+
+      if (grade === 1) {
+        lapses += 1;
+        // Post-lapse stability resets review to 1 day while tracking difficulty/lapses
+        stability = 1.0;
+      } else {
+        const hardPenalty = grade === 2 ? 0.65 : 1.0;
+        const easyBonus = grade === 4 ? 1.35 : 1.0;
+        const effectiveR = Math.min(retrievability, FSRS_REQUEST_RETENTION);
+        const factor = Math.exp(1.55) * (11 - difficulty) * Math.pow(Math.max(0.5, prev.stability), -0.15) * (Math.exp(0.95 * (1 - effectiveR)) - 1) * hardPenalty * easyBonus;
+        const minGrowth = grade === 4 ? 1.8 : (grade === 3 ? 1.35 : 1.1);
+        stability = clamp(prev.stability * Math.max(minGrowth, 1 + factor), 1.0, FSRS_MAX_INTERVAL_DAYS);
+      }
+    }
+
+    const intervalDays = grade === 1
+      ? 1
+      : clamp(Math.round(stability * 10) / 10, 1, FSRS_MAX_INTERVAL_DAYS);
+    const box = grade === 1 ? 1 : stabilityToBox(intervalDays);
+
+    return {
+      stability: Math.round(stability * 100) / 100,
+      difficulty: Math.round(difficulty * 100) / 100,
+      reps,
+      lapses,
+      lastReview: now,
+      intervalDays,
+      box,
+      leech: lapses >= LEECH_LAPSE_THRESHOLD
+    };
+  }
 
   // State caches
   let cardProgress = {};
@@ -76,6 +175,9 @@
     localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(cardProgress));
     localStorage.setItem(STORAGE_KEYS.CUSTOM_WORDS, JSON.stringify(customWords));
     localStorage.setItem(STORAGE_KEYS.GLOBAL_STATS, JSON.stringify(globalStats));
+    if (typeof window !== "undefined" && window.PrivyetikIDB && typeof window.PrivyetikIDB.put === "function") {
+      window.PrivyetikIDB.put("voc_russian_backup_mirror", { cardProgress, customWords, globalStats, savedAt: Date.now() });
+    }
   }
 
   function getFormattedDate(dateObj = new Date()) {
@@ -100,12 +202,29 @@
 
   function checkAndUpdateStreak() {
     const todayStr = getFormattedDate();
+    globalStats.settings = globalStats.settings || {};
     if (!globalStats.lastActiveDate) {
       globalStats.streak = 0;
       return;
     }
 
+    // Vacation mode protects streaks while the learner is away
+    if (globalStats.settings.vacationMode) {
+      return;
+    }
+
     const diffDays = getCalendarDayDifference(globalStats.lastActiveDate, todayStr);
+
+    if (diffDays === 2 && (globalStats.settings.streakFreezes || 0) > 0 && (globalStats.streak || 0) > 0) {
+      // Auto-apply one earned streak freeze to bridge a single missed calendar day
+      globalStats.settings.streakFreezes = Math.max(0, (globalStats.settings.streakFreezes || 0) - 1);
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      globalStats.lastActiveDate = getFormattedDate(yesterday);
+      globalStats.settings.lastFreezeUsedDate = todayStr;
+      globalStats.updatedAt = Date.now();
+      return;
+    }
 
     if (diffDays !== null && diffDays > 1) {
       // Streak broken
@@ -155,6 +274,15 @@
       globalStats.lastActiveDate = today;
       globalStats.settings = globalStats.settings || {};
       globalStats.settings.maxStreak = Math.max(globalStats.settings.maxStreak || 0, globalStats.streak || 0);
+      // Earn 1 Streak Freeze every 7 consecutive days (up to MAX_STREAK_FREEZES)
+      if (globalStats.streak > 0 && globalStats.streak % 7 === 0) {
+        const currentFreezes = globalStats.settings.streakFreezes || 0;
+        const lastMilestone = globalStats.settings.lastFreezeMilestoneDate || "";
+        if (currentFreezes < MAX_STREAK_FREEZES && lastMilestone !== today) {
+          globalStats.settings.streakFreezes = currentFreezes + 1;
+          globalStats.settings.lastFreezeMilestoneDate = today;
+        }
+      }
     }
     globalStats.updatedAt = Date.now();
     saveToStorage();
@@ -180,6 +308,41 @@
     setActiveDb: function(dbName) {
       localStorage.setItem("voc_russian_active_db", dbName);
       return true;
+    },
+
+    // Lazy-load large built-in decks on demand to keep initial startup fast
+    ensureDeckLoaded: function (dbName) {
+      const target = dbName || this.getActiveDb();
+      if (target !== "expanded" && target !== "example") {
+        return Promise.resolve(true);
+      }
+      if (target === "expanded" && Array.isArray(window.expandedVocabulary) && window.expandedVocabulary.length > 0) {
+        return Promise.resolve(true);
+      }
+      if (target === "example" && Array.isArray(window.exampleVocabulary) && window.exampleVocabulary.length > 0) {
+        return Promise.resolve(true);
+      }
+      if (typeof document === "undefined") {
+        return Promise.resolve(false);
+      }
+      SRS._deckLoadPromises = SRS._deckLoadPromises || {};
+      if (SRS._deckLoadPromises[target]) {
+        return SRS._deckLoadPromises[target];
+      }
+      const src = target === "expanded" ? "js/db_expanded.js" : "js/db_example.js";
+      SRS._deckLoadPromises[target] = new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = () => resolve(true);
+        script.onerror = (err) => {
+          console.error(`Failed to lazy-load deck script ${src}:`, err);
+          delete SRS._deckLoadPromises[target];
+          resolve(false);
+        };
+        document.head.appendChild(script);
+      });
+      return SRS._deckLoadPromises[target];
     },
 
     // Get all words (default + custom)
@@ -258,32 +421,47 @@
       
       globalStats.totalAttempts = (globalStats.totalAttempts || 0) + 1;
 
+      const now = Date.now();
       let xpGained = 0;
-      const isDue = !prog.nextReview || Date.now() >= prog.nextReview;
+      const isDue = !prog.nextReview || now >= prog.nextReview;
 
       if (isCorrect) {
         prog.correctCount++;
         globalStats.totalCorrect = (globalStats.totalCorrect || 0) + 1;
         
-        // Move up Leitner boxes and calculate next review timestamp only if card was due (or brand new)
+        // Adaptive FSRS-5 scheduling only advances stability when card is due (or brand new)
         if (isDue) {
-          const boxIncrease = rating === "easy" ? 2 : 1;
-          prog.box = Math.min((prog.box || 1) + boxIncrease, 5);
-          const interval = INTERVALS[prog.box];
-          prog.nextReview = Date.now() + interval;
+          const next = computeFsrsNext(prog, true, rating, now);
+          prog.box = next.box;
+          prog.nextReview = now + Math.round(next.intervalDays * DAY_MS);
+          prog.fsrs = {
+            stability: next.stability,
+            difficulty: next.difficulty,
+            reps: next.reps,
+            lapses: next.lapses,
+            lastReview: now
+          };
+          prog.leech = next.leech;
         }
         xpGained = isDue ? 15 : 0; // Optional practice should not be an unlimited XP source.
       } else {
         prog.wrongCount++;
-        // Reset to box 1 (strict Leitner) and schedule review for tomorrow
+        const next = computeFsrsNext(prog, false, rating, now);
         prog.box = 1;
-        const interval = INTERVALS[prog.box];
-        prog.nextReview = Date.now() + interval;
+        prog.nextReview = now + Math.round(next.intervalDays * DAY_MS);
+        prog.fsrs = {
+          stability: next.stability,
+          difficulty: next.difficulty,
+          reps: next.reps,
+          lapses: next.lapses,
+          lastReview: now
+        };
+        prog.leech = next.leech;
         xpGained = isDue ? 5 : 0; // Non-due practice does not award repeatable XP.
       }
 
       // Update progress memory
-      prog.updatedAt = Date.now();
+      prog.updatedAt = now;
       prog.reviewEvents = Array.isArray(prog.reviewEvents) ? prog.reviewEvents : [];
       prog.reviewEvents.push({
         id: `${prog.updatedAt}_${Math.random().toString(36).slice(2, 8)}`,
@@ -483,25 +661,142 @@
       return changed;
     },
 
+    // Preview FSRS intervals for UI buttons (Hard / Good / Easy)
+    previewIntervals: function (id, now = Date.now()) {
+      const prog = this.getCardProgress(id);
+      const hard = computeFsrsNext(prog, false, "hard", now);
+      const good = computeFsrsNext(prog, true, "good", now);
+      const easy = computeFsrsNext(prog, true, "easy", now);
+      return {
+        hard: { days: hard.intervalDays, label: formatIntervalDays(hard.intervalDays), box: hard.box },
+        good: { days: good.intervalDays, label: formatIntervalDays(good.intervalDays), box: good.box },
+        easy: { days: easy.intervalDays, label: formatIntervalDays(easy.intervalDays), box: easy.box }
+      };
+    },
+
+    // 7-day upcoming review workload forecast
+    getReviewForecast: function (days = 7, now = Date.now()) {
+      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      const startOfToday = new Date(now);
+      startOfToday.setHours(0, 0, 0, 0);
+      const buckets = [];
+      for (let i = 0; i < days; i++) {
+        const d = new Date(startOfToday.getTime() + i * DAY_MS);
+        buckets.push({
+          date: getFormattedDate(d),
+          label: i === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" }),
+          count: 0
+        });
+      }
+      allWords.forEach(w => {
+        const prog = this.getCardProgress(w.id);
+        const seen = (prog.correctCount || 0) + (prog.wrongCount || 0) > 0;
+        if (!seen) return; // Forecast tracks scheduled reviews, not unseen backlog
+        const dueAt = prog.nextReview || now;
+        if (dueAt <= startOfToday.getTime() + DAY_MS) {
+          buckets[0].count++;
+        } else {
+          const offset = Math.floor((dueAt - startOfToday.getTime()) / DAY_MS);
+          if (offset >= 1 && offset < days) buckets[offset].count++;
+        }
+      });
+      return buckets;
+    },
+
+    // Cards repeatedly lapsed ("leeches") or recently missed
+    getTrickyCards: function () {
+      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      return allWords.filter(w => {
+        const p = this.getCardProgress(w.id);
+        const events = Array.isArray(p.reviewEvents) ? p.reviewEvents : [];
+        const lastWrong = events.length > 0 && events[events.length - 1].correct === false;
+        const lapses = p.fsrs?.lapses ?? p.wrongCount ?? 0;
+        return Boolean(p.leech || lastWrong || lapses >= LEECH_LAPSE_THRESHOLD || (p.wrongCount > 0 && p.wrongCount >= p.correctCount));
+      });
+    },
+
+    getLeeches: function (threshold = LEECH_LAPSE_THRESHOLD) {
+      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      return allWords.filter(w => {
+        const p = this.getCardProgress(w.id);
+        const lapses = p.fsrs?.lapses ?? p.wrongCount ?? 0;
+        return Boolean(p.leech || lapses >= threshold);
+      });
+    },
+
+    // Streak Freeze & Vacation Mode helpers
+    getStreakProtectionStatus: function () {
+      const settings = globalStats.settings || {};
+      return {
+        freezes: settings.streakFreezes || 0,
+        maxFreezes: MAX_STREAK_FREEZES,
+        vacationMode: Boolean(settings.vacationMode),
+        vacationStartedAt: settings.vacationStartedAt || null,
+        lastFreezeUsedDate: settings.lastFreezeUsedDate || null
+      };
+    },
+
+    setVacationMode: function (enabled) {
+      globalStats.settings = globalStats.settings || {};
+      const nextEnabled = Boolean(enabled);
+      const wasEnabled = Boolean(globalStats.settings.vacationMode);
+      if (nextEnabled === wasEnabled) return this.getStreakProtectionStatus();
+
+      const now = Date.now();
+      if (nextEnabled) {
+        globalStats.settings.vacationMode = true;
+        globalStats.settings.vacationStartedAt = now;
+      } else {
+        const startedAt = Number(globalStats.settings.vacationStartedAt) || now;
+        const pausedMs = Math.max(0, now - startedAt);
+        if (pausedMs > 0) {
+          // Shift scheduled reviews forward so returning from vacation does not create an avalanche
+          Object.values(cardProgress).forEach(prog => {
+            if (prog && Number.isFinite(prog.nextReview) && ((prog.correctCount || 0) + (prog.wrongCount || 0) > 0)) {
+              prog.nextReview += pausedMs;
+              prog.updatedAt = now;
+            }
+          });
+        }
+        globalStats.settings.vacationMode = false;
+        delete globalStats.settings.vacationStartedAt;
+        // Keep lastActiveDate fresh if they had an active streak before vacation
+        if ((globalStats.streak || 0) > 0) {
+          const yesterday = new Date(now - DAY_MS);
+          globalStats.lastActiveDate = getFormattedDate(yesterday);
+        }
+      }
+      globalStats.updatedAt = now;
+      saveToStorage();
+      triggerBgPush("stats", null, globalStats);
+      return this.getStreakProtectionStatus();
+    },
+
     // Get stats summary
     getStatsSummary: function () {
       const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
       const boxCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       let starredCount = 0;
+      let leechCount = 0;
 
       allWords.forEach(w => {
         const prog = this.getCardProgress(w.id);
         boxCounts[prog.box] = (boxCounts[prog.box] || 0) + 1;
         if (prog.starred) starredCount++;
+        if (prog.leech || ((prog.fsrs?.lapses ?? prog.wrongCount ?? 0) >= LEECH_LAPSE_THRESHOLD)) leechCount++;
       });
 
       const rawDueCount = this.getDueCards().filter(w => !this.getCardProgress(w.id).hidden).length;
       const dueCap = this.getSetting("dueCap", 20);
       const dueCount = Math.min(rawDueCount, dueCap);
+      const protection = this.getStreakProtectionStatus();
 
       return {
         xp: globalStats.xp || 0,
         streak: globalStats.streak || 0,
+        streakFreezes: protection.freezes,
+        vacationMode: protection.vacationMode,
+        leechCount: leechCount,
         totalAttempts: globalStats.totalAttempts || 0,
         totalCorrect: globalStats.totalCorrect || 0,
         correctPercentage: globalStats.totalAttempts > 0 

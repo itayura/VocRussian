@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Privyetik - Learn Russian</title>
   <meta name="description" content="A premium, local language learning app to master Russian grammar case system, alphabet, and vocabulary.">
-  <link rel="stylesheet" href="css/styles.css?v=50">
+  <link rel="stylesheet" href="css/styles.css?v=51">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f19">
   
@@ -311,7 +311,7 @@
             <div class="stat-icon-wrapper">🔥</div>
             <div class="stat-info">
               <div id="stat-streak" class="stat-value">0</div>
-              <div class="stat-label">Day Streak</div>
+              <div class="stat-label">Day Streak <span id="dashboard-freeze-badge" class="freeze-pill">🧊 0 Freezes</span></div>
             </div>
           </div>
           <div class="card stat-card xp">
@@ -324,6 +324,20 @@
         </div>
 
         <div class="dashboard-extra-actions"><button id="dash-quick-study-btn" class="btn btn-primary"><span>Start Due Review</span><span id="dash-due-btn-badge" class="btn-pill">0</span><span aria-hidden="true">→</span></button><button id="dash-browse-modes-btn" class="hero-secondary-btn">Explore study modes ↗</button></div>
+        <div id="dashboard-leeches-banner" class="card leeches-banner" hidden>
+          <div>
+            <p class="section-eyebrow">MISTAKES &amp; LEECHES</p>
+            <strong id="dashboard-leeches-text">Tricky words ready for a quick drill.</strong>
+          </div>
+          <button type="button" id="dashboard-leeches-start-btn" class="btn btn-secondary">Drill tricky words →</button>
+        </div>
+        <section id="guided-path-section" class="learning-discovery" aria-labelledby="guided-path-heading">
+          <div class="learning-section-heading">
+            <div><p class="section-eyebrow">GUIDED PATH (A1 → B1)</p><h2 id="guided-path-heading">Step-by-step Russian units.</h2></div>
+            <span id="guided-path-spotlight" class="journey-muted">12 structured units</span>
+          </div>
+          <div id="guided-path-grid" class="guided-path-grid"></div>
+        </section>
         <section class="learning-discovery" aria-labelledby="challenges-heading">
           <div class="learning-section-heading"><div><p class="section-eyebrow">USE YOUR RUSSIAN</p><h2 id="challenges-heading">Small moments. Real conversations.</h2></div><span class="journey-muted">Works offline</span></div>
           <div id="real-life-challenges" class="challenge-grid"></div>
@@ -515,6 +529,26 @@
             <div class="mode-title">Pronunciation Practice</div>
             <div class="mode-desc">Say it aloud and practice your pronunciation.</div>
           </button>
+          <button type="button" class="card mode-card card-glowing" id="mode-select-cloze">
+            <div class="mode-icon">🧩</div>
+            <div class="mode-title">Context Cloze</div>
+            <div class="mode-desc">Practice inflected Russian words inside real sentences.</div>
+          </button>
+          <button type="button" class="card mode-card card-glowing" id="mode-select-stress">
+            <div class="mode-icon">🎯</div>
+            <div class="mode-title">Stress &amp; Phonetics</div>
+            <div class="mode-desc">Tap the stressed vowel and master akanie reduction.</div>
+          </button>
+          <button type="button" class="card mode-card card-glowing" id="mode-select-stories">
+            <div class="mode-icon">📖</div>
+            <div class="mode-title">Graded Stories</div>
+            <div class="mode-desc">12 A1–B1 stories with tap-to-save words &amp; audio.</div>
+          </button>
+          <button type="button" class="card mode-card card-glowing" id="mode-select-roleplay">
+            <div class="mode-icon">💬</div>
+            <div class="mode-title">Voice Roleplay</div>
+            <div class="mode-desc">Have guided Russian conversations with instant feedback.</div>
+          </button>
         </div>
         
         <!-- Filter Study Target -->
@@ -555,6 +589,7 @@
               <label for="study-filter-queue">Study Deck Target</label>
               <select id="study-filter-queue" class="filter-select">
                 <option value="due">(Recommended) Due Cards Only</option>
+                <option value="tricky">Tricky &amp; Missed Words</option>
                 <option value="starred">Starred / Starred Only</option>
                 <option value="all">Entire Database (Endless)</option>
               </select>
@@ -580,6 +615,10 @@
               <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--color-text-muted); cursor: pointer; user-select: none;">
                 <input type="checkbox" id="study-filter-revised" style="width: 16px; height: 16px; accent-color: var(--color-primary); cursor: pointer;">
                 Only words I've already revised
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--color-text-muted); cursor: pointer; user-select: none;">
+                <input type="checkbox" id="study-filter-audio-first" style="width: 16px; height: 16px; accent-color: var(--color-primary); cursor: pointer;">
+                🎧 Audio-first listening
               </label>
               <div class="form-group" style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
                 <label for="study-filter-direction" style="font-size: 0.9rem; color: var(--color-text-muted); white-space: nowrap; margin: 0;">Study Direction:</label>
@@ -619,6 +658,9 @@
               </button>
               <button id="study-word-forms-btn" class="btn btn-secondary" title="Show all word forms (declensions / conjugations)" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; gap: 0.25rem;">
                 ℹ️ Forms
+              </button>
+              <button type="button" id="study-focus-toggle-btn" class="btn btn-secondary" aria-pressed="false" title="Toggle distraction-free study mode" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                ⛶ Focus
               </button>
               <span id="study-deck-type-badge" class="btn-pill" style="background-color: var(--color-primary-glow); color: var(--color-primary); font-weight: 600;">Due Queue</span>
             </div>
@@ -807,6 +849,12 @@
                 <button type="button" id="pronounce-listen-slow-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem; gap: 0.35rem;">
                   🐢 Slow
                 </button>
+                <button type="button" id="pronounce-shadow-record-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem; gap: 0.35rem;" title="Record locally to compare against native audio">
+                  🔴 Record Mine
+                </button>
+                <button type="button" id="pronounce-shadow-compare-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem; gap: 0.35rem;" hidden>
+                  ▶️ Native → You
+                </button>
               </div>
 
               <div class="pronounce-mic-container">
@@ -912,13 +960,16 @@
             <h1 class="page-title">Vocabulary Explorer</h1>
             <p class="page-subtitle">Discover words. Save favorites. Make them yours.</p>
           </div>
-          <button id="dict-add-word-btn" class="btn btn-primary">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="dict-import-text-btn" class="btn btn-secondary">📄 Import Russian Text</button>
+            <button id="dict-add-word-btn" class="btn btn-primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
             Add Custom Word
           </button>
+          </div>
         </div>
 
         <!-- Filters -->
@@ -1998,6 +2049,21 @@
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
               <div>
+                <strong style="color: var(--color-text-main); font-size: 1rem; display: block; margin-bottom: 0.25rem;">❄️ Vacation Mode &amp; Streak Protection</strong>
+                <span class="page-subtitle" style="font-size: 0.85rem; margin: 0; color: var(--color-text-muted);">
+                  Pause your daily streak and defer scheduled reviews while away. <span id="settings-streak-freeze-status">0/2 Streak Freezes earned (earn 1 every 7-day streak).</span>
+                </span>
+              </div>
+              <label class="switch-container">
+                <input type="checkbox" id="settings-vacation-mode">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 0.25rem 0;">
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+              <div>
                 <strong style="color: var(--color-text-main); font-size: 1rem; display: block; margin-bottom: 0.25rem;">Select Mascot</strong>
                 <span class="page-subtitle" style="font-size: 0.85rem; margin: 0; color: var(--color-text-muted);">
                   Choose the companion that accompanies you throughout your learning journey.
@@ -2197,6 +2263,20 @@
           <p class="page-subtitle" style="margin-bottom: 1.5rem;">Confidence-weighted from recent quiz answers and CEFR difficulty. Opening a lesson counts as study, not mastery.</p>
           <div id="stats-grammar-mastery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem;">
             <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 7-Day Review Workload Forecast & Mistakes Hub -->
+        <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 1.5rem;">
+          <div id="stats-forecast-card" class="card">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 0.35rem;">📅 7-Day Review Forecast</h3>
+            <p class="page-subtitle" style="margin-bottom: 1rem;">Upcoming FSRS scheduled reviews across your active deck.</p>
+            <div id="stats-forecast-grid" class="forecast-grid"></div>
+          </div>
+          <div id="stats-mistakes-hub" class="card">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 0.35rem;">🩹 Mistakes &amp; Leeches Hub</h3>
+            <p class="page-subtitle" style="margin-bottom: 1rem;">Words you missed recently or repeatedly — tap any chip to hear it.</p>
+            <div id="stats-mistakes-list" class="mistakes-chip-list"></div>
           </div>
         </div>
 
@@ -2854,6 +2934,31 @@
     <p id="challenge-feedback" class="challenge-feedback" role="status" aria-live="polite"></p>
     <button id="challenge-next-btn" class="btn btn-primary">Continue →</button>
   </dialog>
+  <dialog id="roadmap-lab-dialog" class="challenge-dialog roadmap-lab-dialog" aria-labelledby="roadmap-lab-title">
+    <div class="challenge-heading">
+      <div><p id="roadmap-lab-eyebrow" class="section-eyebrow"></p><h2 id="roadmap-lab-title" tabindex="-1"></h2></div>
+      <button id="roadmap-lab-close" type="button" class="btn btn-secondary btn-icon" aria-label="Close activity">✕</button>
+    </div>
+    <div id="roadmap-lab-body"></div>
+  </dialog>
+
+  <div id="modal-text-importer" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-text-importer-title">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 id="modal-text-importer-title" style="font-family: var(--font-heading);">📄 Import Russian Text or Lyrics</h3>
+        <button type="button" id="modal-text-importer-close" class="btn btn-secondary btn-icon" aria-label="Close importer">✕</button>
+      </div>
+      <p class="page-subtitle" style="margin-bottom: 0.75rem;">Paste any Russian article, chat, or song lyrics to measure your vocabulary coverage and save unknown words.</p>
+      <textarea id="text-importer-input" class="filter-input" rows="5" placeholder="Вставьте русский текст сюда..." lang="ru" style="width: 100%; resize: vertical; margin-bottom: 0.75rem;"></textarea>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+        <button type="button" id="text-importer-analyze-btn" class="btn btn-primary">Analyze Vocabulary</button>
+        <button type="button" id="text-importer-save-btn" class="btn btn-secondary" hidden>➕ Add New Words</button>
+      </div>
+      <p id="text-importer-summary" class="journey-muted" style="margin-bottom: 0.75rem;"></p>
+      <div id="text-importer-results" class="importer-results-grid"></div>
+    </div>
+  </div>
+
   <!-- BOOTSTRAP SCRIPTS -->
   <script id="supabase-sdk" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
@@ -2861,10 +2966,21 @@
   <script src="js/build-info.js"></script>
   <script src="js/supabase.js?v=3"></script>
   <script src="js/db.js"></script>
-  <script src="js/db_expanded.js"></script>
-  <script src="js/db_example.js"></script>
+  <!-- Large decks (db_expanded.js, db_example.js) are lazy-loaded on demand via SRS.ensureDeckLoaded() -->
+
   <script src="js/visual_assets.js"></script>
-  <script src="js/srs.js?v=2"></script>
+  <script src="js/audio_manifest.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/idb_store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/inflections_offline.js"></script>
+  <script src="js/stress_drill.js"></script>
+  <script src="js/cloze.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/roleplay.js"></script>
+  <script src="js/text_importer.js"></script>
+  <script src="js/srs.js?v=3"></script>
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/voice_answers.js"></script>
@@ -2876,6 +2992,7 @@
   <script src="js/learning_journey.js?v=1"></script>
   <script src="js/challenges.js?v=1"></script>
   <script src="js/journey_ui.js?v=1"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/roadmap_ui.js?v=1"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>

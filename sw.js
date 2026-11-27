@@ -1,5 +1,7 @@
 // Privyetik Progressive Web App Service Worker
-const CACHE_NAME = "voc-russian-cache-v64";
+const CACHE_NAME = "voc-russian-cache-v66";
+const MEDIA_CACHE_NAME = "voc-russian-media-v1";
+const MAX_MEDIA_CACHE_ENTRIES = 150;
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -7,29 +9,48 @@ const ASSETS_TO_CACHE = [
   "./logo.jpeg",
   "./privacy.html",
   "./delete-account.html",
-  "./css/styles.css?v=50",
+  "./css/styles.css?v=51",
   "./js/config.js",
   "./js/network.js?v=1",
   "./js/build-info.js",
-  "./js/app.js?v=8",
+  "./js/app.js?v=10",
   "./js/audio.js",
+  "./js/audio_manifest.js",
   "./js/speech.js",
   "./js/voice_answers.js",
   "./js/grammar_topics.js",
   "./js/db.js",
-  "./js/db_expanded.js",
-  "./js/db_example.js",
   "./js/visual_assets.js",
-  "./js/srs.js?v=2",
+  "./js/telemetry.js",
+  "./js/idb_store.js",
+  "./js/i18n.js",
+  "./js/inflections_offline.js",
+  "./js/stress_drill.js",
+  "./js/cloze.js",
+  "./js/stories.js",
+  "./js/curriculum.js",
+  "./js/roleplay.js",
+  "./js/text_importer.js",
+  "./js/srs.js?v=3",
   "./js/learning_journey.js?v=1",
   "./js/challenges.js?v=1",
   "./js/journey_ui.js?v=1",
+  "./js/roadmap_ui.js?v=1",
   "./js/supabase.js?v=3",
   "./js/grammar_offline.js",
   "./js/grammar.js?v=2",
   "./js/alphabet.js",
   "./js/placement.js"
 ];
+
+async function trimMediaCache(cache) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_MEDIA_CACHE_ENTRIES) return;
+  const excess = keys.length - MAX_MEDIA_CACHE_ENTRIES;
+  for (let i = 0; i < excess; i++) {
+    await cache.delete(keys[i]);
+  }
+}
 
 // Install Event
 self.addEventListener("install", (event) => {
@@ -48,7 +69,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((name) => {
-          if (name !== CACHE_NAME && name !== "voc-russian-user-data") {
+          if (name !== CACHE_NAME && name !== MEDIA_CACHE_NAME && name !== "voc-russian-user-data") {
             console.log("[Service Worker] Removing old cache:", name);
             return caches.delete(name);
           }
@@ -63,7 +84,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(event.request.url);
   const isSupabaseCdn = requestUrl.hostname === "cdn.jsdelivr.net" && requestUrl.pathname.includes("@supabase/supabase-js");
-  if (requestUrl.origin !== self.location.origin && !isSupabaseCdn) return;
+  const isSupabaseStorage = requestUrl.hostname.endsWith(".supabase.co") && requestUrl.pathname.includes("/storage/v1/object/public/");
+  if (requestUrl.origin !== self.location.origin && !isSupabaseCdn && !isSupabaseStorage) return;
 
   if (isSupabaseCdn) {
     event.respondWith(
@@ -135,7 +157,32 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for images & static assets
+  // Bounded LRU cache for visual recall images & audio clips (supports Supabase Storage / CDN)
+  const isMediaAsset = event.request.destination === "image"
+    || event.request.destination === "audio"
+    || /\/assets\/images\/words\/|\/storage\/v1\/object\/public\//.test(requestUrl.pathname);
+
+  if (isMediaAsset) {
+    event.respondWith(
+      caches.open(MEDIA_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        try {
+          const networkResponse = await fetch(event.request);
+          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === "opaque")) {
+            await cache.put(event.request, networkResponse.clone());
+            trimMediaCache(cache).catch(() => {});
+          }
+          return networkResponse;
+        } catch {
+          return new Response("Offline", { status: 503, statusText: "Offline" });
+        }
+      })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for remaining static assets
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.match(event.request).then((cachedResponse) => {

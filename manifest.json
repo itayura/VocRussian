@@ -23,5 +23,28 @@
       "text": "add_word",
       "url": "url"
     }
-  }
+  },
+  "shortcuts": [
+    {
+      "name": "Today's Mission",
+      "short_name": "Mission",
+      "description": "Jump straight into your daily Russian mission",
+      "url": "./index.html#dashboard",
+      "icons": [{ "src": "logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Study Modes",
+      "short_name": "Study",
+      "description": "Practice flashcards, cloze, stress drills, and stories",
+      "url": "./index.html#study-select",
+      "icons": [{ "src": "logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Dictionary & Text Import",
+      "short_name": "Dictionary",
+      "description": "Search words or import Russian text",
+      "url": "./index.html#dictionary",
+      "icons": [{ "src": "logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }]
+    }
+  ]
 }

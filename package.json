@@ -9,6 +9,8 @@
     "test:ui": "playwright test --ui",
     "test:logic": "node tests/logic.test.js",
     "test:preflight": "node scripts/release-preflight.js",
+    "content:validate": "node scripts/validate-content.js",
+    "media:upload": "node scripts/upload-media-supabase.js",
     "build:info": "node scripts/write-build-info.js",
     "visual:plan": "node scripts/plan-visual-generation.js --deck expanded",
     "visual:pilot:plan": "node scripts/plan-visual-generation.js --deck expanded --limit 100 --batch-size 100 --output scratch/visual-generation/expanded-pilot-mobile-memory-v2",

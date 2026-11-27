@@ -5,7 +5,7 @@ const exampleVocabulary = [
   {
     "id": "vx_1",
     "word": "Батарейка садится",
-    "accented": "Батарейка садится",
+    "accented": "Батаре́йка сади́тся",
     "translation": "battery discharge",
     "transliteration": "batareyka saditsya",
     "pos": "phrase",
@@ -41,7 +41,7 @@ const exampleVocabulary = [
   {
     "id": "vx_4",
     "word": "Емкость",
-    "accented": "Емкость",
+    "accented": "Ёмкость",
     "translation": "capacity",
     "transliteration": "emkost'",
     "pos": "verb",
@@ -65,7 +65,7 @@ const exampleVocabulary = [
   {
     "id": "vx_6",
     "word": "Зависнуть",
-    "accented": "Зависнуть",
+    "accented": "Зави́снуть",
     "translation": "to stuck; to freeze",
     "transliteration": "zavisnut'",
     "pos": "verb",
@@ -89,7 +89,7 @@ const exampleVocabulary = [
   {
     "id": "vx_8",
     "word": "Идти в гости",
-    "accented": "Идти в гости",
+    "accented": "Идти́ в го́сти",
     "translation": "to go to someone's place",
     "transliteration": "idti v gosti",
     "pos": "phrase",
@@ -125,7 +125,7 @@ const exampleVocabulary = [
   {
     "id": "vx_11",
     "word": "Оперативная память",
-    "accented": "Оперативная память",
+    "accented": "Операти́вная па́мять",
     "translation": "RAM",
     "transliteration": "operativnaya pamyat'",
     "pos": "phrase",
@@ -149,7 +149,7 @@ const exampleVocabulary = [
   {
     "id": "vx_13",
     "word": "Помнить (imperfective)",
-    "accented": "Помнить (imperfective)",
+    "accented": "По́мнить (imperfective)",
     "translation": "to remember",
     "transliteration": "pomnit' (imperfective)",
     "pos": "phrase",
@@ -173,7 +173,7 @@ const exampleVocabulary = [
   {
     "id": "vx_15",
     "word": "Поправить",
-    "accented": "Поправить",
+    "accented": "Попра́вить",
     "translation": "adjust, correct",
     "transliteration": "popravit'",
     "pos": "verb",
@@ -221,7 +221,7 @@ const exampleVocabulary = [
   {
     "id": "vx_19",
     "word": "Уволить",
-    "accented": "Уволить",
+    "accented": "Уво́лить",
     "translation": "to fire",
     "transliteration": "uvolit'",
     "pos": "verb",
@@ -245,7 +245,7 @@ const exampleVocabulary = [
   {
     "id": "vx_21",
     "word": "Умереть",
-    "accented": "Умереть",
+    "accented": "Умере́ть",
     "translation": "to die",
     "transliteration": "umeret'",
     "pos": "verb",
@@ -257,7 +257,7 @@ const exampleVocabulary = [
   {
     "id": "vx_22",
     "word": "Благотворительность",
-    "accented": "Благотворительность",
+    "accented": "Благотвори́тельность",
     "translation": "charity",
     "transliteration": "blagotvoritel'nost'",
     "pos": "verb",
@@ -377,7 +377,7 @@ const exampleVocabulary = [
   {
     "id": "vx_32",
     "word": "Влажность",
-    "accented": "Влажность",
+    "accented": "Вла́жность",
     "translation": "humidity",
     "transliteration": "vlazhnost'",
     "pos": "verb",
@@ -449,7 +449,7 @@ const exampleVocabulary = [
   {
     "id": "vx_38",
     "word": "Вскакивать",
-    "accented": "Вскакивать",
+    "accented": "Вска́кивать",
     "translation": "to jump up",
     "transliteration": "vskakivat'",
     "pos": "verb",
@@ -497,7 +497,7 @@ const exampleVocabulary = [
   {
     "id": "vx_42",
     "word": "Выиграть, победить",
-    "accented": "Выиграть, победить",
+    "accented": "Вы́играть, победи́ть",
     "translation": "to win",
     "transliteration": "vyigrat', pobedit'",
     "pos": "phrase",
@@ -509,7 +509,7 @@ const exampleVocabulary = [
   {
     "id": "vx_43",
     "word": "Выключать",
-    "accented": "Выключать",
+    "accented": "Выключа́ть",
     "translation": "to turn off",
     "transliteration": "vyklyuchat'",
     "pos": "verb",
@@ -557,7 +557,7 @@ const exampleVocabulary = [
   {
     "id": "vx_47",
     "word": "Гадать",
-    "accented": "Гадать",
+    "accented": "Гада́ть",
     "translation": "to guess; fortunetell",
     "transliteration": "gadat'",
     "pos": "verb",
@@ -617,7 +617,7 @@ const exampleVocabulary = [
   {
     "id": "vx_52",
     "word": "Добавить",
-    "accented": "Добавить",
+    "accented": "Доба́вить",
     "translation": "to add",
     "transliteration": "dobavit'",
     "pos": "verb",
@@ -629,7 +629,7 @@ const exampleVocabulary = [
   {
     "id": "vx_53",
     "word": "Догадаться",
-    "accented": "Догадаться",
+    "accented": "Догада́ться",
     "translation": "to guess; еto figure out",
     "transliteration": "dogadat'sya",
     "pos": "verb",
@@ -641,7 +641,7 @@ const exampleVocabulary = [
   {
     "id": "vx_54",
     "word": "Есть к чему стремиться",
-    "accented": "Есть к чему стремиться",
+    "accented": "Есть к чему́ стреми́ться",
     "translation": "there is a thing to pursuit",
     "transliteration": "est' k chemu stremit'sya",
     "pos": "phrase",
@@ -653,7 +653,7 @@ const exampleVocabulary = [
   {
     "id": "vx_55",
     "word": "Зависать",
-    "accented": "Зависать",
+    "accented": "Зависа́ть",
     "translation": "зависнуть - to stuck; to freeze",
     "transliteration": "zavisat'",
     "pos": "verb",
@@ -677,7 +677,7 @@ const exampleVocabulary = [
   {
     "id": "vx_57",
     "word": "Задать вопрос",
-    "accented": "Задать вопрос",
+    "accented": "Зада́ть вопро́с",
     "translation": "to ask a question",
     "transliteration": "zadat' vopros",
     "pos": "phrase",
@@ -713,7 +713,7 @@ const exampleVocabulary = [
   {
     "id": "vx_60",
     "word": "Запоминать",
-    "accented": "Запоминать",
+    "accented": "Запомина́ть",
     "translation": "запомнить - to remember",
     "transliteration": "zapominat'",
     "pos": "verb",
@@ -749,7 +749,7 @@ const exampleVocabulary = [
   {
     "id": "vx_63",
     "word": "Зарядить",
-    "accented": "Зарядить",
+    "accented": "Заряди́ть",
     "translation": "to charge",
     "transliteration": "zaryadit'",
     "pos": "verb",
@@ -761,7 +761,7 @@ const exampleVocabulary = [
   {
     "id": "vx_64",
     "word": "Застрять",
-    "accented": "Застрять",
+    "accented": "Застря́ть",
     "translation": "to get stuck",
     "transliteration": "zastryat'",
     "pos": "verb",
@@ -821,7 +821,7 @@ const exampleVocabulary = [
   {
     "id": "vx_69",
     "word": "Иметь в виду",
-    "accented": "Иметь в виду",
+    "accented": "Име́ть в виду́",
     "translation": "to mean",
     "transliteration": "imet' v vidu",
     "pos": "phrase",
@@ -869,7 +869,7 @@ const exampleVocabulary = [
   {
     "id": "vx_73",
     "word": "Исчез",
-    "accented": "Исчез",
+    "accented": "Исче́з",
     "translation": "to disappear",
     "transliteration": "ischez",
     "pos": "verb",
@@ -941,7 +941,7 @@ const exampleVocabulary = [
   {
     "id": "vx_79",
     "word": "Мериться",
-    "accented": "Мериться",
+    "accented": "Ме́риться",
     "translation": "compete",
     "transliteration": "merit'sya",
     "pos": "verb",
@@ -989,7 +989,7 @@ const exampleVocabulary = [
   {
     "id": "vx_83",
     "word": "Мышечная память",
-    "accented": "Мышечная память",
+    "accented": "Мы́шечная па́мять",
     "translation": "muscle memory",
     "transliteration": "myshechnaya pamyat'",
     "pos": "phrase",
@@ -1001,7 +1001,7 @@ const exampleVocabulary = [
   {
     "id": "vx_84",
     "word": "Навредить",
-    "accented": "Навредить",
+    "accented": "Навреди́ть",
     "translation": "to damage; to hurt",
     "transliteration": "navredit'",
     "pos": "verb",
@@ -1025,7 +1025,7 @@ const exampleVocabulary = [
   {
     "id": "vx_86",
     "word": "Наесться",
-    "accented": "Наесться",
+    "accented": "Нае́сться",
     "translation": "to eat until you're full",
     "transliteration": "naest'sya",
     "pos": "verb",
@@ -1049,7 +1049,7 @@ const exampleVocabulary = [
   {
     "id": "vx_88",
     "word": "Наизусть",
-    "accented": "Наизусть",
+    "accented": "Наизу́сть",
     "translation": "by heart",
     "transliteration": "naizust'",
     "pos": "verb",
@@ -1073,7 +1073,7 @@ const exampleVocabulary = [
   {
     "id": "vx_90",
     "word": "Напомнить",
-    "accented": "Напомнить",
+    "accented": "Напо́мнить",
     "translation": "to remind",
     "transliteration": "napomnit'",
     "pos": "verb",
@@ -1085,7 +1085,7 @@ const exampleVocabulary = [
   {
     "id": "vx_91",
     "word": "Направлять",
-    "accented": "Направлять",
+    "accented": "Направля́ть",
     "translation": "to direct",
     "transliteration": "napravlyat'",
     "pos": "verb",
@@ -1097,7 +1097,7 @@ const exampleVocabulary = [
   {
     "id": "vx_92",
     "word": "Настраивать",
-    "accented": "Настраивать",
+    "accented": "Настра́ивать",
     "translation": "to set smth up",
     "transliteration": "nastraivat'",
     "pos": "verb",
@@ -1109,7 +1109,7 @@ const exampleVocabulary = [
   {
     "id": "vx_93",
     "word": "Начинать(ся)",
-    "accented": "Начинать(ся)",
+    "accented": "Начина́ть(ся)",
     "translation": "начать(ся) - to begin; to start",
     "transliteration": "nachinat'(sya)",
     "pos": "verb",
@@ -1205,7 +1205,7 @@ const exampleVocabulary = [
   {
     "id": "vx_101",
     "word": "Облегчить",
-    "accented": "Облегчить",
+    "accented": "Облегчи́ть",
     "translation": "to make easier",
     "transliteration": "oblegchit'",
     "pos": "verb",
@@ -1217,7 +1217,7 @@ const exampleVocabulary = [
   {
     "id": "vx_102",
     "word": "Обливать",
-    "accented": "Обливать",
+    "accented": "Облива́ть",
     "translation": "to pour",
     "transliteration": "oblivat'",
     "pos": "verb",
@@ -1229,7 +1229,7 @@ const exampleVocabulary = [
   {
     "id": "vx_103",
     "word": "Обниматься",
-    "accented": "Обниматься",
+    "accented": "Обнима́ться",
     "translation": "to hug",
     "transliteration": "obnimat'sya",
     "pos": "verb",
@@ -1241,7 +1241,7 @@ const exampleVocabulary = [
   {
     "id": "vx_104",
     "word": "Обойти",
-    "accented": "Обойти",
+    "accented": "Обойти́",
     "translation": "to go around",
     "transliteration": "oboyti",
     "pos": "verb",
@@ -1277,7 +1277,7 @@ const exampleVocabulary = [
   {
     "id": "vx_107",
     "word": "Окончить школу",
-    "accented": "Окончить школу",
+    "accented": "Око́нчить шко́лу",
     "translation": "to graduate from school",
     "transliteration": "okonchit' shkolu",
     "pos": "phrase",
@@ -1289,7 +1289,7 @@ const exampleVocabulary = [
   {
     "id": "vx_108",
     "word": "Опекать",
-    "accented": "Опекать",
+    "accented": "Опека́ть",
     "translation": "to take care of",
     "transliteration": "opekat'",
     "pos": "verb",
@@ -1325,7 +1325,7 @@ const exampleVocabulary = [
   {
     "id": "vx_111",
     "word": "Оставить",
-    "accented": "Оставить",
+    "accented": "Оста́вить",
     "translation": "to leave smth",
     "transliteration": "ostavit'",
     "pos": "verb",
@@ -1337,7 +1337,7 @@ const exampleVocabulary = [
   {
     "id": "vx_112",
     "word": "Остаться",
-    "accented": "Остаться",
+    "accented": "Оста́ться",
     "translation": "to stay; to remain / to stay",
     "transliteration": "ostat'sya",
     "pos": "verb",
@@ -1397,7 +1397,7 @@ const exampleVocabulary = [
   {
     "id": "vx_117",
     "word": "Переживать",
-    "accented": "Переживать",
+    "accented": "Пережива́ть",
     "translation": "to worry",
     "transliteration": "perezhivat'",
     "pos": "verb",
@@ -1409,7 +1409,7 @@ const exampleVocabulary = [
   {
     "id": "vx_118",
     "word": "Переиспользовать",
-    "accented": "Переиспользовать",
+    "accented": "Переиспо́льзовать",
     "translation": "to reuse",
     "transliteration": "pereispol'zovat'",
     "pos": "verb",
@@ -1421,7 +1421,7 @@ const exampleVocabulary = [
   {
     "id": "vx_119",
     "word": "Перейдите на сторону киоска",
-    "accented": "Перейдите на сторону киоска",
+    "accented": "Перейди́те на сто́рону кио́ска",
     "translation": "cross the road to the side of the kiosk",
     "transliteration": "pereydite na storonu kioska",
     "pos": "phrase",
@@ -1433,7 +1433,7 @@ const exampleVocabulary = [
   {
     "id": "vx_120",
     "word": "Перестать",
-    "accented": "Перестать",
+    "accented": "Переста́ть",
     "translation": "to stop (doing smth)",
     "transliteration": "perestat'",
     "pos": "verb",
@@ -1445,7 +1445,7 @@ const exampleVocabulary = [
   {
     "id": "vx_121",
     "word": "Периодически / время от времени",
-    "accented": "Периодически / время от времени",
+    "accented": "Периоди́чески / вре́мя от вре́мени",
     "translation": "from time to time",
     "transliteration": "periodicheski / vremya ot vremeni",
     "pos": "phrase",
@@ -1457,7 +1457,7 @@ const exampleVocabulary = [
   {
     "id": "vx_122",
     "word": "Подсказать",
-    "accented": "Подсказать",
+    "accented": "Подсказа́ть",
     "translation": "to give a hint",
     "transliteration": "podskazat'",
     "pos": "verb",
@@ -1493,7 +1493,7 @@ const exampleVocabulary = [
   {
     "id": "vx_125",
     "word": "Положить",
-    "accented": "Положить",
+    "accented": "Положи́ть",
     "translation": "to put",
     "transliteration": "polozhit'",
     "pos": "verb",
@@ -1505,7 +1505,7 @@ const exampleVocabulary = [
   {
     "id": "vx_126",
     "word": "Получить доступ",
-    "accented": "Получить доступ",
+    "accented": "Получи́ть до́ступ",
     "translation": "to access",
     "transliteration": "poluchit' dostup",
     "pos": "phrase",
@@ -1529,7 +1529,7 @@ const exampleVocabulary = [
   {
     "id": "vx_128",
     "word": "Послать",
-    "accented": "Послать",
+    "accented": "Посла́ть",
     "translation": "to send",
     "transliteration": "poslat'",
     "pos": "verb",
@@ -1541,7 +1541,7 @@ const exampleVocabulary = [
   {
     "id": "vx_129",
     "word": "Поститься",
-    "accented": "Поститься",
+    "accented": "Пости́ться",
     "translation": "to fast",
     "transliteration": "postit'sya",
     "pos": "verb",
@@ -1553,7 +1553,7 @@ const exampleVocabulary = [
   {
     "id": "vx_130",
     "word": "Постричься",
-    "accented": "Постричься",
+    "accented": "Постри́чься",
     "translation": "to have a hair cut",
     "transliteration": "postrich'sya",
     "pos": "verb",
@@ -1565,7 +1565,7 @@ const exampleVocabulary = [
   {
     "id": "vx_131",
     "word": "Потреблять",
-    "accented": "Потреблять",
+    "accented": "Потребля́ть",
     "translation": "to consume",
     "transliteration": "potreblyat'",
     "pos": "verb",
@@ -1589,7 +1589,7 @@ const exampleVocabulary = [
   {
     "id": "vx_133",
     "word": "Превращаться",
-    "accented": "Превращаться",
+    "accented": "Превраща́ться",
     "translation": "to turn into smth",
     "transliteration": "prevrashchat'sya",
     "pos": "verb",
@@ -1601,7 +1601,7 @@ const exampleVocabulary = [
   {
     "id": "vx_134",
     "word": "Преданность",
-    "accented": "Преданность",
+    "accented": "Пре́данность",
     "translation": "dedication",
     "transliteration": "predannost'",
     "pos": "verb",
@@ -1697,7 +1697,7 @@ const exampleVocabulary = [
   {
     "id": "vx_142",
     "word": "Производительность",
-    "accented": "Производительность",
+    "accented": "Производи́тельность",
     "translation": "performance",
     "transliteration": "proizvoditel'nost'",
     "pos": "verb",
@@ -1709,7 +1709,7 @@ const exampleVocabulary = [
   {
     "id": "vx_143",
     "word": "Происходить, случаться",
-    "accented": "Происходить, случаться",
+    "accented": "Происходи́ть, случа́ться",
     "translation": "to happen",
     "transliteration": "proiskhodit', sluchat'sya",
     "pos": "phrase",
@@ -1781,7 +1781,7 @@ const exampleVocabulary = [
   {
     "id": "vx_149",
     "word": "Разговаривать уважительно",
-    "accented": "Разговаривать уважительно",
+    "accented": "Разгова́ривать уважи́тельно",
     "translation": "to talk respectfully",
     "transliteration": "razgovarivat' uvazhitel'no",
     "pos": "phrase",
@@ -1793,7 +1793,7 @@ const exampleVocabulary = [
   {
     "id": "vx_150",
     "word": "Разделить",
-    "accented": "Разделить",
+    "accented": "Раздели́ть",
     "translation": "divide",
     "transliteration": "razdelit'",
     "pos": "verb",
@@ -1805,7 +1805,7 @@ const exampleVocabulary = [
   {
     "id": "vx_151",
     "word": "Разрешить",
-    "accented": "Разрешить",
+    "accented": "Разреши́ть",
     "translation": "to allow",
     "transliteration": "razreshit'",
     "pos": "verb",
@@ -1817,7 +1817,7 @@ const exampleVocabulary = [
   {
     "id": "vx_152",
     "word": "Разрушить",
-    "accented": "Разрушить",
+    "accented": "Разру́шить",
     "translation": "to ruin",
     "transliteration": "razrushit'",
     "pos": "verb",
@@ -1829,7 +1829,7 @@ const exampleVocabulary = [
   {
     "id": "vx_153",
     "word": "Разрядить",
-    "accented": "Разрядить",
+    "accented": "Разряди́ть",
     "translation": "to discharge",
     "transliteration": "razryadit'",
     "pos": "verb",
@@ -1841,7 +1841,7 @@ const exampleVocabulary = [
   {
     "id": "vx_154",
     "word": "Распределять",
-    "accented": "Распределять",
+    "accented": "Распределя́ть",
     "translation": "to distribute",
     "transliteration": "raspredelyat'",
     "pos": "verb",
@@ -1865,7 +1865,7 @@ const exampleVocabulary = [
   {
     "id": "vx_156",
     "word": "Растительность",
-    "accented": "Растительность",
+    "accented": "Расти́тельность",
     "translation": "greenery",
     "transliteration": "rastitel'nost'",
     "pos": "verb",
@@ -1889,7 +1889,7 @@ const exampleVocabulary = [
   {
     "id": "vx_158",
     "word": "Сбежать",
-    "accented": "Сбежать",
+    "accented": "Сбежа́ть",
     "translation": "to flee",
     "transliteration": "sbezhat'",
     "pos": "verb",
@@ -1901,7 +1901,7 @@ const exampleVocabulary = [
   {
     "id": "vx_159",
     "word": "Сбиться с пути",
-    "accented": "Сбиться с пути",
+    "accented": "Сби́ться с пути́",
     "translation": "to go astray",
     "transliteration": "sbit'sya s puti",
     "pos": "phrase",
@@ -1913,7 +1913,7 @@ const exampleVocabulary = [
   {
     "id": "vx_160",
     "word": "Свежесть",
-    "accented": "Свежесть",
+    "accented": "Све́жесть",
     "translation": "freshness",
     "transliteration": "svezhest'",
     "pos": "verb",
@@ -1925,7 +1925,7 @@ const exampleVocabulary = [
   {
     "id": "vx_161",
     "word": "Скучать",
-    "accented": "Скучать",
+    "accented": "Скуча́ть",
     "translation": "to miss",
     "transliteration": "skuchat'",
     "pos": "verb",
@@ -1961,7 +1961,7 @@ const exampleVocabulary = [
   {
     "id": "vx_164",
     "word": "Создать",
-    "accented": "Создать",
+    "accented": "Созда́ть",
     "translation": "to create",
     "transliteration": "sozdat'",
     "pos": "verb",
@@ -1985,7 +1985,7 @@ const exampleVocabulary = [
   {
     "id": "vx_166",
     "word": "Стабилизироваться",
-    "accented": "Стабилизироваться",
+    "accented": "Стабилизи́роваться",
     "translation": "to stabilize",
     "transliteration": "stabilizirovat'sya",
     "pos": "verb",
@@ -2045,7 +2045,7 @@ const exampleVocabulary = [
   {
     "id": "vx_171",
     "word": "Угадать",
-    "accented": "Угадать",
+    "accented": "Угада́ть",
     "translation": "to guess",
     "transliteration": "ugadat'",
     "pos": "verb",
@@ -2057,7 +2057,7 @@ const exampleVocabulary = [
   {
     "id": "vx_172",
     "word": "Уделять внимание",
-    "accented": "Уделять внимание",
+    "accented": "Уделя́ть внима́ние",
     "translation": "to devote time to someone",
     "transliteration": "udelyat' vnimanie",
     "pos": "phrase",
@@ -2093,7 +2093,7 @@ const exampleVocabulary = [
   {
     "id": "vx_175",
     "word": "Улучшить",
-    "accented": "Улучшить",
+    "accented": "Улу́чшить",
     "translation": "to improve",
     "transliteration": "uluchshit'",
     "pos": "verb",
@@ -2129,7 +2129,7 @@ const exampleVocabulary = [
   {
     "id": "vx_178",
     "word": "Хвастаться",
-    "accented": "Хвастаться",
+    "accented": "Хва́статься",
     "translation": "to brag",
     "transliteration": "khvastat'sya",
     "pos": "verb",
@@ -2141,7 +2141,7 @@ const exampleVocabulary = [
   {
     "id": "vx_179",
     "word": "Целеустремленность",
-    "accented": "Целеустремленность",
+    "accented": "Целеустремлённость",
     "translation": "determination",
     "transliteration": "tseleustremlennost'",
     "pos": "verb",
@@ -2189,7 +2189,7 @@ const exampleVocabulary = [
   {
     "id": "vx_183",
     "word": "Закладка",
-    "accented": "Закладка",
+    "accented": "Закла́дка",
     "translation": "bookmark",
     "transliteration": "zakladka",
     "pos": "noun",
@@ -2225,7 +2225,7 @@ const exampleVocabulary = [
   {
     "id": "vx_186",
     "word": "Ластик",
-    "accented": "Ластик",
+    "accented": "Ла́стик",
     "translation": "pencil eraser",
     "transliteration": "lastik",
     "pos": "noun",
@@ -2237,7 +2237,7 @@ const exampleVocabulary = [
   {
     "id": "vx_187",
     "word": "Мне подходит эта машина",
-    "accented": "Мне подходит эта машина",
+    "accented": "Мне подхо́дит э́та маши́на",
     "translation": "This car works for me",
     "transliteration": "mne podkhodit eta mashina",
     "pos": "phrase",
@@ -2261,7 +2261,7 @@ const exampleVocabulary = [
   {
     "id": "vx_189",
     "word": "Незнакомец",
-    "accented": "Незнакомец",
+    "accented": "Незнако́мец",
     "translation": "stranger",
     "transliteration": "neznakomets",
     "pos": "noun",
@@ -2273,7 +2273,7 @@ const exampleVocabulary = [
   {
     "id": "vx_190",
     "word": "Отвертка",
-    "accented": "Отвертка",
+    "accented": "Отвёртка",
     "translation": "screwdriver",
     "transliteration": "otvertka",
     "pos": "noun",
@@ -2309,7 +2309,7 @@ const exampleVocabulary = [
   {
     "id": "vx_193",
     "word": "Поздравляю",
-    "accented": "Поздравляю",
+    "accented": "Поздравля́ю",
     "translation": "congratulations",
     "transliteration": "pozdravlyayu",
     "pos": "noun",
@@ -2321,7 +2321,7 @@ const exampleVocabulary = [
   {
     "id": "vx_194",
     "word": "Поиск",
-    "accented": "Поиск",
+    "accented": "По́иск",
     "translation": "search (noun)",
     "transliteration": "poisk",
     "pos": "noun",
@@ -2345,7 +2345,7 @@ const exampleVocabulary = [
   {
     "id": "vx_196",
     "word": "Резервная копия",
-    "accented": "Резервная копия",
+    "accented": "Резе́рвная ко́пия",
     "translation": "backup",
     "transliteration": "rezervnaya kopiya",
     "pos": "phrase",
@@ -2381,7 +2381,7 @@ const exampleVocabulary = [
   {
     "id": "vx_199",
     "word": "У меня заложен нос",
-    "accented": "У меня заложен нос",
+    "accented": "У меня́ зало́жен нос",
     "translation": "I have a runny nose",
     "transliteration": "u menya zalozhen nos",
     "pos": "phrase",
@@ -2405,7 +2405,7 @@ const exampleVocabulary = [
   {
     "id": "vx_201",
     "word": "Я был у друга",
-    "accented": "Я был у друга",
+    "accented": "Я был у дру́га",
     "translation": "location",
     "transliteration": "ya byl u druga",
     "pos": "phrase",
@@ -2417,7 +2417,7 @@ const exampleVocabulary = [
   {
     "id": "vx_202",
     "word": "Я говорю со студентом",
-    "accented": "Я говорю со студентом",
+    "accented": "Я говорю́ со студе́нтом",
     "translation": "I'm having a conversation with my student",
     "transliteration": "ya govoryu so studentom",
     "pos": "phrase",
@@ -2429,7 +2429,7 @@ const exampleVocabulary = [
   {
     "id": "vx_203",
     "word": "Я не уверен",
-    "accented": "Я не уверен",
+    "accented": "Я не уве́рен",
     "translation": "I'm not sure",
     "transliteration": "ya ne uveren",
     "pos": "phrase",
@@ -2441,7 +2441,7 @@ const exampleVocabulary = [
   {
     "id": "vx_204",
     "word": "Я поехал к другу",
-    "accented": "Я поехал к другу",
+    "accented": "Я пое́хал к дру́гу",
     "translation": "movement",
     "transliteration": "ya poekhal k drugu",
     "pos": "phrase",
@@ -2453,7 +2453,7 @@ const exampleVocabulary = [
   {
     "id": "vx_205",
     "word": "Аджика",
-    "accented": "Аджика",
+    "accented": "Аджи́ка",
     "translation": "ajika",
     "transliteration": "adzhika",
     "pos": "noun",
@@ -2501,7 +2501,7 @@ const exampleVocabulary = [
   {
     "id": "vx_209",
     "word": "Будь здоров",
-    "accented": "Будь здоров",
+    "accented": "Будь здоро́в",
     "translation": "bless you",
     "transliteration": "bud' zdorov",
     "pos": "phrase",
@@ -2513,7 +2513,7 @@ const exampleVocabulary = [
   {
     "id": "vx_210",
     "word": "Будь здоров(а)",
-    "accented": "Будь здоров(а)",
+    "accented": "Будь здоро́в(а)",
     "translation": "bless you",
     "transliteration": "bud' zdorov(a)",
     "pos": "phrase",
@@ -2525,7 +2525,7 @@ const exampleVocabulary = [
   {
     "id": "vx_211",
     "word": "Бухгалтер",
-    "accented": "Бухгалтер",
+    "accented": "Бухга́лтер",
     "translation": "accountant",
     "transliteration": "bukhgalter",
     "pos": "noun",
@@ -2537,7 +2537,7 @@ const exampleVocabulary = [
   {
     "id": "vx_212",
     "word": "В последнее время",
-    "accented": "В последнее время",
+    "accented": "В после́днее вре́мя",
     "translation": "in recent time",
     "transliteration": "v poslednee vremya",
     "pos": "phrase",
@@ -2549,7 +2549,7 @@ const exampleVocabulary = [
   {
     "id": "vx_213",
     "word": "Войска",
-    "accented": "Войска",
+    "accented": "Войска́",
     "translation": "troops",
     "transliteration": "voyska",
     "pos": "noun",
@@ -2585,7 +2585,7 @@ const exampleVocabulary = [
   {
     "id": "vx_216",
     "word": "Глюки",
-    "accented": "Глюки",
+    "accented": "Глю́ки",
     "translation": "hallucination",
     "transliteration": "glyuki",
     "pos": "noun",
@@ -2633,7 +2633,7 @@ const exampleVocabulary = [
   {
     "id": "vx_220",
     "word": "Губка",
-    "accented": "Губка",
+    "accented": "Гу́бка",
     "translation": "sponge",
     "transliteration": "gubka",
     "pos": "noun",
@@ -2645,7 +2645,7 @@ const exampleVocabulary = [
   {
     "id": "vx_221",
     "word": "Должен",
-    "accented": "Должен",
+    "accented": "До́лжен",
     "translation": "have to; should; supposed to",
     "transliteration": "dolzhen",
     "pos": "noun",
@@ -2657,7 +2657,7 @@ const exampleVocabulary = [
   {
     "id": "vx_222",
     "word": "Житель (male)",
-    "accented": "Житель (male)",
+    "accented": "Жи́тель (male)",
     "translation": "a resident",
     "transliteration": "zhitel' (male)",
     "pos": "phrase",
@@ -2669,7 +2669,7 @@ const exampleVocabulary = [
   {
     "id": "vx_223",
     "word": "Загрузка",
-    "accented": "Загрузка",
+    "accented": "Загру́зка",
     "translation": "loading",
     "transliteration": "zagruzka",
     "pos": "noun",
@@ -2705,7 +2705,7 @@ const exampleVocabulary = [
   {
     "id": "vx_226",
     "word": "Изжога",
-    "accented": "Изжога",
+    "accented": "Изжо́га",
     "translation": "heartburn",
     "transliteration": "izzhoga",
     "pos": "noun",
@@ -2717,7 +2717,7 @@ const exampleVocabulary = [
   {
     "id": "vx_227",
     "word": "Индивидуальный урок",
-    "accented": "Индивидуальный урок",
+    "accented": "Индивидуа́льный уро́к",
     "translation": "a private lesson",
     "transliteration": "individual'nyy urok",
     "pos": "phrase",
@@ -2753,7 +2753,7 @@ const exampleVocabulary = [
   {
     "id": "vx_230",
     "word": "Карточки",
-    "accented": "Карточки",
+    "accented": "Ка́рточки",
     "translation": "cards",
     "transliteration": "kartochki",
     "pos": "noun",
@@ -2777,7 +2777,7 @@ const exampleVocabulary = [
   {
     "id": "vx_232",
     "word": "Колода",
-    "accented": "Колода",
+    "accented": "Коло́да",
     "translation": "deck",
     "transliteration": "koloda",
     "pos": "noun",
@@ -2789,7 +2789,7 @@ const exampleVocabulary = [
   {
     "id": "vx_233",
     "word": "Корабль (male)",
-    "accented": "Корабль (male)",
+    "accented": "Кора́бль (male)",
     "translation": "ship",
     "transliteration": "korabl' (male)",
     "pos": "phrase",
@@ -2801,7 +2801,7 @@ const exampleVocabulary = [
   {
     "id": "vx_234",
     "word": "Кружка",
-    "accented": "Кружка",
+    "accented": "Кру́жка",
     "translation": "mug",
     "transliteration": "kruzhka",
     "pos": "noun",
@@ -2849,7 +2849,7 @@ const exampleVocabulary = [
   {
     "id": "vx_238",
     "word": "Места",
-    "accented": "Места",
+    "accented": "Места́",
     "translation": "places",
     "transliteration": "mesta",
     "pos": "noun",
@@ -2861,7 +2861,7 @@ const exampleVocabulary = [
   {
     "id": "vx_239",
     "word": "Молочные продукты",
-    "accented": "Молочные продукты",
+    "accented": "Моло́чные проду́кты",
     "translation": "dairy products",
     "transliteration": "molochnye produkty",
     "pos": "phrase",
@@ -2873,7 +2873,7 @@ const exampleVocabulary = [
   {
     "id": "vx_240",
     "word": "Молочные продукты (молочка)",
-    "accented": "Молочные продукты (молочка)",
+    "accented": "Моло́чные проду́кты (моло́чка)",
     "translation": "dairy products",
     "transliteration": "molochnye produkty (molochka)",
     "pos": "phrase",
@@ -2885,7 +2885,7 @@ const exampleVocabulary = [
   {
     "id": "vx_241",
     "word": "Морепродукты",
-    "accented": "Морепродукты",
+    "accented": "Морепроду́кты",
     "translation": "seafood",
     "transliteration": "moreprodukty",
     "pos": "noun",
@@ -2933,7 +2933,7 @@ const exampleVocabulary = [
   {
     "id": "vx_245",
     "word": "Настройки",
-    "accented": "Настройки",
+    "accented": "Настро́йки",
     "translation": "settings",
     "transliteration": "nastroyki",
     "pos": "noun",
@@ -2945,7 +2945,7 @@ const exampleVocabulary = [
   {
     "id": "vx_246",
     "word": "Начальная школа",
-    "accented": "Начальная школа",
+    "accented": "Нача́льная шко́ла",
     "translation": "elementary",
     "transliteration": "nachal'naya shkola",
     "pos": "phrase",
@@ -2957,7 +2957,7 @@ const exampleVocabulary = [
   {
     "id": "vx_247",
     "word": "НевА",
-    "accented": "НевА",
+    "accented": "Нева́",
     "translation": "Neva river",
     "transliteration": "neva",
     "pos": "noun",
@@ -2969,7 +2969,7 @@ const exampleVocabulary = [
   {
     "id": "vx_248",
     "word": "Оба",
-    "accented": "Оба",
+    "accented": "О́ба",
     "translation": "both",
     "transliteration": "oba",
     "pos": "noun",
@@ -2981,7 +2981,7 @@ const exampleVocabulary = [
   {
     "id": "vx_249",
     "word": "Он должен",
-    "accented": "Он должен",
+    "accented": "Он до́лжен",
     "translation": "must; have to; should",
     "transliteration": "on dolzhen",
     "pos": "phrase",
@@ -3005,7 +3005,7 @@ const exampleVocabulary = [
   {
     "id": "vx_251",
     "word": "Опция, вариант",
-    "accented": "Опция, вариант",
+    "accented": "О́пция, вариа́нт",
     "translation": "an option",
     "transliteration": "optsiya, variant",
     "pos": "phrase",
@@ -3017,7 +3017,7 @@ const exampleVocabulary = [
   {
     "id": "vx_252",
     "word": "Оставшаяся неделя",
-    "accented": "Оставшаяся неделя",
+    "accented": "Оста́вшаяся неде́ля",
     "translation": "the rest of the week",
     "transliteration": "ostavshayasya nedelya",
     "pos": "phrase",
@@ -3029,7 +3029,7 @@ const exampleVocabulary = [
   {
     "id": "vx_253",
     "word": "Очистка",
-    "accented": "Очистка",
+    "accented": "Очи́стка",
     "translation": "cleaning",
     "transliteration": "ochistka",
     "pos": "noun",
@@ -3089,7 +3089,7 @@ const exampleVocabulary = [
   {
     "id": "vx_258",
     "word": "Перезагрузка",
-    "accented": "Перезагрузка",
+    "accented": "Перезагру́зка",
     "translation": "reboot",
     "transliteration": "perezagruzka",
     "pos": "noun",
@@ -3113,7 +3113,7 @@ const exampleVocabulary = [
   {
     "id": "vx_260",
     "word": "Пешеходный переход",
-    "accented": "Пешеходный переход",
+    "accented": "Пешехо́дный перехо́д",
     "translation": "crosswalk",
     "transliteration": "peshekhodnyy perekhod",
     "pos": "phrase",
@@ -3125,7 +3125,7 @@ const exampleVocabulary = [
   {
     "id": "vx_261",
     "word": "По-умному",
-    "accented": "По-умному",
+    "accented": "По-у́мному",
     "translation": "in a smart way",
     "transliteration": "po-umnomu",
     "pos": "noun",
@@ -3149,7 +3149,7 @@ const exampleVocabulary = [
   {
     "id": "vx_263",
     "word": "Полтора",
-    "accented": "Полтора",
+    "accented": "Полтора́",
     "translation": "one and a half",
     "transliteration": "poltora",
     "pos": "noun",
@@ -3161,7 +3161,7 @@ const exampleVocabulary = [
   {
     "id": "vx_264",
     "word": "Полчаса",
-    "accented": "Полчаса",
+    "accented": "Полчаса́",
     "translation": "half an hour",
     "transliteration": "polchasa",
     "pos": "noun",
@@ -3173,7 +3173,7 @@ const exampleVocabulary = [
   {
     "id": "vx_265",
     "word": "Помощник",
-    "accented": "Помощник",
+    "accented": "Помо́щник",
     "translation": "helper",
     "transliteration": "pomoshchnik",
     "pos": "noun",
@@ -3185,7 +3185,7 @@ const exampleVocabulary = [
   {
     "id": "vx_266",
     "word": "Попугай",
-    "accented": "Попугай",
+    "accented": "Попуга́й",
     "translation": "a parrot",
     "transliteration": "popugay",
     "pos": "noun",
@@ -3197,7 +3197,7 @@ const exampleVocabulary = [
   {
     "id": "vx_267",
     "word": "Прекращение огня",
-    "accented": "Прекращение огня",
+    "accented": "Прекраще́ние огня́",
     "translation": "cease fire",
     "transliteration": "prekrashchenie ognya",
     "pos": "phrase",
@@ -3233,7 +3233,7 @@ const exampleVocabulary = [
   {
     "id": "vx_270",
     "word": "Разработчик",
-    "accented": "Разработчик",
+    "accented": "Разрабо́тчик",
     "translation": "developer",
     "transliteration": "razrabotchik",
     "pos": "noun",
@@ -3269,7 +3269,7 @@ const exampleVocabulary = [
   {
     "id": "vx_273",
     "word": "Самец",
-    "accented": "Самец",
+    "accented": "Саме́ц",
     "translation": "male animal",
     "transliteration": "samets",
     "pos": "noun",
@@ -3281,7 +3281,7 @@ const exampleVocabulary = [
   {
     "id": "vx_274",
     "word": "Самка",
-    "accented": "Самка",
+    "accented": "Са́мка",
     "translation": "female animal",
     "transliteration": "samka",
     "pos": "noun",
@@ -3305,7 +3305,7 @@ const exampleVocabulary = [
   {
     "id": "vx_276",
     "word": "Свинина",
-    "accented": "Свинина",
+    "accented": "Свини́на",
     "translation": "pork",
     "transliteration": "svinina",
     "pos": "noun",
@@ -3329,7 +3329,7 @@ const exampleVocabulary = [
   {
     "id": "vx_278",
     "word": "Скрестим пальцы",
-    "accented": "Скрестим пальцы",
+    "accented": "Скрести́м па́льцы",
     "translation": "finger crossed",
     "transliteration": "skrestim pal'tsy",
     "pos": "phrase",
@@ -3341,7 +3341,7 @@ const exampleVocabulary = [
   {
     "id": "vx_279",
     "word": "Слишком",
-    "accented": "Слишком",
+    "accented": "Сли́шком",
     "translation": "too much",
     "transliteration": "slishkom",
     "pos": "noun",
@@ -3353,7 +3353,7 @@ const exampleVocabulary = [
   {
     "id": "vx_280",
     "word": "Словарный запас",
-    "accented": "Словарный запас",
+    "accented": "Слова́рный запа́с",
     "translation": "vocabulary",
     "transliteration": "slovarnyy zapas",
     "pos": "phrase",
@@ -3389,7 +3389,7 @@ const exampleVocabulary = [
   {
     "id": "vx_283",
     "word": "Тебе следует",
-    "accented": "Тебе следует",
+    "accented": "Тебе́ сле́дует",
     "translation": "you should",
     "transliteration": "tebe sleduet",
     "pos": "phrase",
@@ -3413,7 +3413,7 @@ const exampleVocabulary = [
   {
     "id": "vx_285",
     "word": "Тебя",
-    "accented": "Тебя",
+    "accented": "Тебя́",
     "translation": "accusative",
     "transliteration": "tebya",
     "pos": "noun",
@@ -3425,7 +3425,7 @@ const exampleVocabulary = [
   {
     "id": "vx_286",
     "word": "Телятина",
-    "accented": "Телятина",
+    "accented": "Теля́тина",
     "translation": "lamb",
     "transliteration": "telyatina",
     "pos": "noun",
@@ -3437,7 +3437,7 @@ const exampleVocabulary = [
   {
     "id": "vx_287",
     "word": "Торговый центр",
-    "accented": "Торговый центр",
+    "accented": "Торго́вый центр",
     "translation": "mall",
     "transliteration": "torgovyy tsentr",
     "pos": "phrase",
@@ -3449,7 +3449,7 @@ const exampleVocabulary = [
   {
     "id": "vx_288",
     "word": "Убежал",
-    "accented": "Убежал",
+    "accented": "Убежа́л",
     "translation": "run away",
     "transliteration": "ubezhal",
     "pos": "noun",
@@ -3461,7 +3461,7 @@ const exampleVocabulary = [
   {
     "id": "vx_289",
     "word": "Участок",
-    "accented": "Участок",
+    "accented": "Уча́сток",
     "translation": "plot; a piece of land",
     "transliteration": "uchastok",
     "pos": "noun",
@@ -3473,7 +3473,7 @@ const exampleVocabulary = [
   {
     "id": "vx_290",
     "word": "Фишки",
-    "accented": "Фишки",
+    "accented": "Фи́шки",
     "translation": "pogs",
     "transliteration": "fishki",
     "pos": "noun",
@@ -3497,7 +3497,7 @@ const exampleVocabulary = [
   {
     "id": "vx_292",
     "word": "Хинкали",
-    "accented": "Хинкали",
+    "accented": "Хинка́ли",
     "translation": "georgian dumpling",
     "transliteration": "khinkali",
     "pos": "noun",
@@ -3521,7 +3521,7 @@ const exampleVocabulary = [
   {
     "id": "vx_294",
     "word": "Цвета",
-    "accented": "Цвета",
+    "accented": "Цвета́",
     "translation": "colors",
     "transliteration": "tsveta",
     "pos": "noun",
@@ -3545,7 +3545,7 @@ const exampleVocabulary = [
   {
     "id": "vx_296",
     "word": "Цветы",
-    "accented": "Цветы",
+    "accented": "Цветы́",
     "translation": "flowers",
     "transliteration": "tsvety",
     "pos": "noun",
@@ -3557,7 +3557,7 @@ const exampleVocabulary = [
   {
     "id": "vx_297",
     "word": "Ценник",
-    "accented": "Ценник",
+    "accented": "Це́нник",
     "translation": "price tag",
     "transliteration": "tsennik",
     "pos": "noun",
@@ -3581,7 +3581,7 @@ const exampleVocabulary = [
   {
     "id": "vx_299",
     "word": "Чтобы",
-    "accented": "Чтобы",
+    "accented": "Что́бы",
     "translation": "in order to",
     "transliteration": "chtoby",
     "pos": "noun",
@@ -3593,7 +3593,7 @@ const exampleVocabulary = [
   {
     "id": "vx_300",
     "word": "Чувствовать себя как дома",
-    "accented": "Чувствовать себя как дома",
+    "accented": "Чу́вствовать себя́ как до́ма",
     "translation": "feel at home",
     "transliteration": "chuvstvovat' sebya kak doma",
     "pos": "phrase",
@@ -3605,7 +3605,7 @@ const exampleVocabulary = [
   {
     "id": "vx_301",
     "word": "Ширина",
-    "accented": "Ширина",
+    "accented": "Ширина́",
     "translation": "width",
     "transliteration": "shirina",
     "pos": "noun",
@@ -3617,7 +3617,7 @@ const exampleVocabulary = [
   {
     "id": "vx_302",
     "word": "Это значит",
-    "accented": "Это значит",
+    "accented": "Э́то зна́чит",
     "translation": "it means",
     "transliteration": "eto znachit",
     "pos": "phrase",
@@ -3629,7 +3629,7 @@ const exampleVocabulary = [
   {
     "id": "vx_303",
     "word": "Игровой ноутбук",
-    "accented": "Игровой ноутбук",
+    "accented": "Игрово́й ноутбу́к",
     "translation": "gaming laptop",
     "transliteration": "igrovoy noutbuk",
     "pos": "phrase",
@@ -3641,7 +3641,7 @@ const exampleVocabulary = [
   {
     "id": "vx_304",
     "word": "Накладные наушники",
-    "accented": "Накладные наушники",
+    "accented": "Накладны́е нау́шники",
     "translation": "overhead headphones",
     "transliteration": "nakladnye naushniki",
     "pos": "phrase",
@@ -3653,7 +3653,7 @@ const exampleVocabulary = [
   {
     "id": "vx_305",
     "word": "Ноутбук",
-    "accented": "Ноутбук",
+    "accented": "Ноутбу́к",
     "translation": "laptop",
     "transliteration": "noutbuk",
     "pos": "noun",
@@ -3677,7 +3677,7 @@ const exampleVocabulary = [
   {
     "id": "vx_307",
     "word": "Атака",
-    "accented": "Атака",
+    "accented": "Ата́ка",
     "translation": "an attack",
     "transliteration": "ataka",
     "pos": "noun",
@@ -3725,7 +3725,7 @@ const exampleVocabulary = [
   {
     "id": "vx_311",
     "word": "Бумаги",
-    "accented": "Бумаги",
+    "accented": "Бума́ги",
     "translation": "papers",
     "transliteration": "bumagi",
     "pos": "noun",
@@ -3749,7 +3749,7 @@ const exampleVocabulary = [
   {
     "id": "vx_313",
     "word": "Внутриканальные наушники",
-    "accented": "Внутриканальные наушники",
+    "accented": "Внутрикана́льные нау́шники",
     "translation": "in-ear headphones",
     "transliteration": "vnutrikanal'nye naushniki",
     "pos": "phrase",
@@ -3761,7 +3761,7 @@ const exampleVocabulary = [
   {
     "id": "vx_314",
     "word": "Выживание",
-    "accented": "Выживание",
+    "accented": "Выжива́ние",
     "translation": "survival",
     "transliteration": "vyzhivanie",
     "pos": "noun",
@@ -3773,7 +3773,7 @@ const exampleVocabulary = [
   {
     "id": "vx_315",
     "word": "Выпечка",
-    "accented": "Выпечка",
+    "accented": "Вы́печка",
     "translation": "bakery",
     "transliteration": "vypechka",
     "pos": "noun",
@@ -3797,7 +3797,7 @@ const exampleVocabulary = [
   {
     "id": "vx_317",
     "word": "Дворец",
-    "accented": "Дворец",
+    "accented": "Дворе́ц",
     "translation": "palace",
     "transliteration": "dvorets",
     "pos": "noun",
@@ -3809,7 +3809,7 @@ const exampleVocabulary = [
   {
     "id": "vx_318",
     "word": "Декан",
-    "accented": "Декан",
+    "accented": "Дека́н",
     "translation": "dean",
     "transliteration": "dekan",
     "pos": "noun",
@@ -3869,7 +3869,7 @@ const exampleVocabulary = [
   {
     "id": "vx_323",
     "word": "Креветка",
-    "accented": "Креветка",
+    "accented": "Креве́тка",
     "translation": "a shrimp",
     "transliteration": "krevetka",
     "pos": "noun",
@@ -3893,7 +3893,7 @@ const exampleVocabulary = [
   {
     "id": "vx_325",
     "word": "Лосось",
-    "accented": "Лосось",
+    "accented": "Лосо́сь",
     "translation": "salmon",
     "transliteration": "losos'",
     "pos": "noun",
@@ -3917,7 +3917,7 @@ const exampleVocabulary = [
   {
     "id": "vx_327",
     "word": "Мидии",
-    "accented": "Мидии",
+    "accented": "Ми́дии",
     "translation": "muscles",
     "transliteration": "midii",
     "pos": "noun",
@@ -3953,7 +3953,7 @@ const exampleVocabulary = [
   {
     "id": "vx_330",
     "word": "Нагрузка",
-    "accented": "Нагрузка",
+    "accented": "Нагру́зка",
     "translation": "workload",
     "transliteration": "nagruzka",
     "pos": "noun",
@@ -3989,7 +3989,7 @@ const exampleVocabulary = [
   {
     "id": "vx_333",
     "word": "Новичок",
-    "accented": "Новичок",
+    "accented": "Новичо́к",
     "translation": "beginner",
     "transliteration": "novichok",
     "pos": "noun",
@@ -4001,7 +4001,7 @@ const exampleVocabulary = [
   {
     "id": "vx_334",
     "word": "Общежитие (общага)",
-    "accented": "Общежитие (общага)",
+    "accented": "Общежи́тие (обща́га)",
     "translation": "dorm",
     "transliteration": "obshchezhitie (obshchaga)",
     "pos": "phrase",
@@ -4013,7 +4013,7 @@ const exampleVocabulary = [
   {
     "id": "vx_335",
     "word": "Оперативная память (оперативка)",
-    "accented": "Оперативная память (оперативка)",
+    "accented": "Операти́вная па́мять (операти́вка)",
     "translation": "RAM",
     "transliteration": "operativnaya pamyat' (operativka)",
     "pos": "phrase",
@@ -4049,7 +4049,7 @@ const exampleVocabulary = [
   {
     "id": "vx_338",
     "word": "Памятник",
-    "accented": "Памятник",
+    "accented": "Па́мятник",
     "translation": "memorial",
     "transliteration": "pamyatnik",
     "pos": "noun",
@@ -4061,7 +4061,7 @@ const exampleVocabulary = [
   {
     "id": "vx_339",
     "word": "Перерыв",
-    "accented": "Перерыв",
+    "accented": "Переры́в",
     "translation": "break time",
     "transliteration": "pereryv",
     "pos": "noun",
@@ -4085,7 +4085,7 @@ const exampleVocabulary = [
   {
     "id": "vx_341",
     "word": "Полноразмерные наушники",
-    "accented": "Полноразмерные наушники",
+    "accented": "Полноразме́рные нау́шники",
     "translation": "full size headphones",
     "transliteration": "polnorazmernye naushniki",
     "pos": "phrase",
@@ -4133,7 +4133,7 @@ const exampleVocabulary = [
   {
     "id": "vx_345",
     "word": "Провод",
-    "accented": "Провод",
+    "accented": "Про́вод",
     "translation": "wire",
     "transliteration": "provod",
     "pos": "noun",
@@ -4145,7 +4145,7 @@ const exampleVocabulary = [
   {
     "id": "vx_346",
     "word": "Проводное подключение",
-    "accented": "Проводное подключение",
+    "accented": "Проводно́е подключе́ние",
     "translation": "wired connection",
     "transliteration": "provodnoe podklyuchenie",
     "pos": "phrase",
@@ -4157,7 +4157,7 @@ const exampleVocabulary = [
   {
     "id": "vx_347",
     "word": "Рабочий день",
-    "accented": "Рабочий день",
+    "accented": "Рабо́чий день",
     "translation": "a working day",
     "transliteration": "rabochiy den'",
     "pos": "phrase",
@@ -4169,7 +4169,7 @@ const exampleVocabulary = [
   {
     "id": "vx_348",
     "word": "Рюкзак",
-    "accented": "Рюкзак",
+    "accented": "Рюкза́к",
     "translation": "backback",
     "transliteration": "ryukzak",
     "pos": "noun",
@@ -4181,7 +4181,7 @@ const exampleVocabulary = [
   {
     "id": "vx_349",
     "word": "Самогон",
-    "accented": "Самогон",
+    "accented": "Самого́н",
     "translation": "moonshine",
     "transliteration": "samogon",
     "pos": "noun",
@@ -4193,7 +4193,7 @@ const exampleVocabulary = [
   {
     "id": "vx_350",
     "word": "Свадьба",
-    "accented": "Свадьба",
+    "accented": "Сва́дьба",
     "translation": "wedding",
     "transliteration": "svad'ba",
     "pos": "noun",
@@ -4205,7 +4205,7 @@ const exampleVocabulary = [
   {
     "id": "vx_351",
     "word": "Сковородка",
-    "accented": "Сковородка",
+    "accented": "Сковоро́дка",
     "translation": "pan",
     "transliteration": "skovorodka",
     "pos": "noun",
@@ -4277,7 +4277,7 @@ const exampleVocabulary = [
   {
     "id": "vx_357",
     "word": "Тесто",
-    "accented": "Тесто",
+    "accented": "Те́сто",
     "translation": "dough",
     "transliteration": "testo",
     "pos": "noun",
@@ -4289,7 +4289,7 @@ const exampleVocabulary = [
   {
     "id": "vx_358",
     "word": "Требование",
-    "accented": "Требование",
+    "accented": "Тре́бование",
     "translation": "requirement",
     "transliteration": "trebovanie",
     "pos": "noun",
@@ -4301,7 +4301,7 @@ const exampleVocabulary = [
   {
     "id": "vx_359",
     "word": "Требования",
-    "accented": "Требования",
+    "accented": "Тре́бования",
     "translation": "requirments",
     "transliteration": "trebovaniya",
     "pos": "noun",
@@ -4361,7 +4361,7 @@ const exampleVocabulary = [
   {
     "id": "vx_364",
     "word": "Шахматный турнир",
-    "accented": "Шахматный турнир",
+    "accented": "Ша́хматный турни́р",
     "translation": "chess tournament",
     "transliteration": "shakhmatnyy turnir",
     "pos": "phrase",
@@ -4373,7 +4373,7 @@ const exampleVocabulary = [
   {
     "id": "vx_365",
     "word": "Шуба",
-    "accented": "Шуба",
+    "accented": "Шу́ба",
     "translation": "fur coat",
     "transliteration": "shuba",
     "pos": "noun",
@@ -4397,7 +4397,7 @@ const exampleVocabulary = [
   {
     "id": "vx_367",
     "word": "Верно",
-    "accented": "Верно",
+    "accented": "Ве́рно",
     "translation": "true, correct",
     "transliteration": "verno",
     "pos": "adverb",
@@ -4421,7 +4421,7 @@ const exampleVocabulary = [
   {
     "id": "vx_369",
     "word": "Выражение",
-    "accented": "Выражение",
+    "accented": "Выраже́ние",
     "translation": "expression",
     "transliteration": "vyrazhenie",
     "pos": "adverb",
@@ -4457,7 +4457,7 @@ const exampleVocabulary = [
   {
     "id": "vx_372",
     "word": "Мне интересно",
-    "accented": "Мне интересно",
+    "accented": "Мне интере́сно",
     "translation": "I wonder",
     "transliteration": "mne interesno",
     "pos": "adverb",
@@ -4469,7 +4469,7 @@ const exampleVocabulary = [
   {
     "id": "vx_373",
     "word": "Некоторый",
-    "accented": "Некоторый",
+    "accented": "Не́который",
     "translation": "some",
     "transliteration": "nekotoryy",
     "pos": "adjective",
@@ -4493,7 +4493,7 @@ const exampleVocabulary = [
   {
     "id": "vx_375",
     "word": "Относительно",
-    "accented": "Относительно",
+    "accented": "Относи́тельно",
     "translation": "relatively",
     "transliteration": "otnositel'no",
     "pos": "adverb",
@@ -4553,7 +4553,7 @@ const exampleVocabulary = [
   {
     "id": "vx_380",
     "word": "Правильно",
-    "accented": "Правильно",
+    "accented": "Пра́вильно",
     "translation": "correct; right way",
     "transliteration": "pravil'no",
     "pos": "adverb",
@@ -4565,7 +4565,7 @@ const exampleVocabulary = [
   {
     "id": "vx_381",
     "word": "Прикольный",
-    "accented": "Прикольный",
+    "accented": "Прико́льный",
     "translation": "fun",
     "transliteration": "prikol'nyy",
     "pos": "adjective",
@@ -4577,7 +4577,7 @@ const exampleVocabulary = [
   {
     "id": "vx_382",
     "word": "Противоречие",
-    "accented": "Противоречие",
+    "accented": "Противоре́чие",
     "translation": "Contradiction",
     "transliteration": "protivorechie",
     "pos": "adverb",
@@ -4589,7 +4589,7 @@ const exampleVocabulary = [
   {
     "id": "vx_383",
     "word": "Раньше",
-    "accented": "Раньше",
+    "accented": "Ра́ньше",
     "translation": "before",
     "transliteration": "ran'she",
     "pos": "adverb",
@@ -4601,7 +4601,7 @@ const exampleVocabulary = [
   {
     "id": "vx_384",
     "word": "Распространенный",
-    "accented": "Распространенный",
+    "accented": "Распространённый",
     "translation": "common",
     "transliteration": "rasprostranennyy",
     "pos": "adjective",
@@ -4625,7 +4625,7 @@ const exampleVocabulary = [
   {
     "id": "vx_386",
     "word": "Собеседование",
-    "accented": "Собеседование",
+    "accented": "Собесе́дование",
     "translation": "interview",
     "transliteration": "sobesedovanie",
     "pos": "adverb",
@@ -4649,7 +4649,7 @@ const exampleVocabulary = [
   {
     "id": "vx_388",
     "word": "Устройство",
-    "accented": "Устройство",
+    "accented": "Устро́йство",
     "translation": "device",
     "transliteration": "ustroystvo",
     "pos": "adverb",
@@ -4661,7 +4661,7 @@ const exampleVocabulary = [
   {
     "id": "vx_389",
     "word": "Ученый",
-    "accented": "Ученый",
+    "accented": "Учёный",
     "translation": "scientist",
     "transliteration": "uchenyy",
     "pos": "adjective",
@@ -4685,7 +4685,7 @@ const exampleVocabulary = [
   {
     "id": "vx_391",
     "word": "Базовый",
-    "accented": "Базовый",
+    "accented": "Ба́зовый",
     "translation": "basic",
     "transliteration": "bazovyy",
     "pos": "adjective",
@@ -4697,7 +4697,7 @@ const exampleVocabulary = [
   {
     "id": "vx_392",
     "word": "Благополучие",
-    "accented": "Благополучие",
+    "accented": "Благополу́чие",
     "translation": "wealth; well-being",
     "transliteration": "blagopoluchie",
     "pos": "adverb",
@@ -4709,7 +4709,7 @@ const exampleVocabulary = [
   {
     "id": "vx_393",
     "word": "Благоустройство",
-    "accented": "Благоустройство",
+    "accented": "Благоустро́йство",
     "translation": "improvement",
     "transliteration": "blagoustroystvo",
     "pos": "adverb",
@@ -4721,7 +4721,7 @@ const exampleVocabulary = [
   {
     "id": "vx_394",
     "word": "Будущее",
-    "accented": "Будущее",
+    "accented": "Бу́дущее",
     "translation": "future",
     "transliteration": "budushchee",
     "pos": "adverb",
@@ -4745,7 +4745,7 @@ const exampleVocabulary = [
   {
     "id": "vx_396",
     "word": "Веселый",
-    "accented": "Веселый",
+    "accented": "Весёлый",
     "translation": "happy; joyful",
     "transliteration": "veselyy",
     "pos": "adjective",
@@ -4757,7 +4757,7 @@ const exampleVocabulary = [
   {
     "id": "vx_397",
     "word": "Водяной",
-    "accented": "Водяной",
+    "accented": "Водяно́й",
     "translation": "water (adjective)",
     "transliteration": "vodyanoy",
     "pos": "adjective",
@@ -4769,7 +4769,7 @@ const exampleVocabulary = [
   {
     "id": "vx_398",
     "word": "Возможно",
-    "accented": "Возможно",
+    "accented": "Возмо́жно",
     "translation": "probably",
     "transliteration": "vozmozhno",
     "pos": "adverb",
@@ -4781,7 +4781,7 @@ const exampleVocabulary = [
   {
     "id": "vx_399",
     "word": "Время на домашнее задание",
-    "accented": "Время на домашнее задание",
+    "accented": "Вре́мя на дома́шнее зада́ние",
     "translation": "time for homework",
     "transliteration": "vremya na domashnee zadanie",
     "pos": "adverb",
@@ -4817,7 +4817,7 @@ const exampleVocabulary = [
   {
     "id": "vx_402",
     "word": "Выходные",
-    "accented": "Выходные",
+    "accented": "Выходны́е",
     "translation": "a weekend",
     "transliteration": "vykhodnye",
     "pos": "adverb",
@@ -4829,7 +4829,7 @@ const exampleVocabulary = [
   {
     "id": "vx_403",
     "word": "Вяжущее",
-    "accented": "Вяжущее",
+    "accented": "Вя́жущее",
     "translation": "astringent",
     "transliteration": "vyazhushchee",
     "pos": "adverb",
@@ -4865,7 +4865,7 @@ const exampleVocabulary = [
   {
     "id": "vx_406",
     "word": "Грустно",
-    "accented": "Грустно",
+    "accented": "Гру́стно",
     "translation": "sad",
     "transliteration": "grustno",
     "pos": "adverb",
@@ -4901,7 +4901,7 @@ const exampleVocabulary = [
   {
     "id": "vx_409",
     "word": "Дополнение",
-    "accented": "Дополнение",
+    "accented": "Дополне́ние",
     "translation": "add-on",
     "transliteration": "dopolnenie",
     "pos": "adverb",
@@ -4925,7 +4925,7 @@ const exampleVocabulary = [
   {
     "id": "vx_411",
     "word": "Еврейский",
-    "accented": "Еврейский",
+    "accented": "Евре́йский",
     "translation": "jewish",
     "transliteration": "evreyskiy",
     "pos": "adjective",
@@ -4937,7 +4937,7 @@ const exampleVocabulary = [
   {
     "id": "vx_412",
     "word": "Ежедневно",
-    "accented": "Ежедневно",
+    "accented": "Ежедне́вно",
     "translation": "daily",
     "transliteration": "ezhednevno",
     "pos": "adverb",
@@ -4961,7 +4961,7 @@ const exampleVocabulary = [
   {
     "id": "vx_414",
     "word": "Заранее",
-    "accented": "Заранее",
+    "accented": "Зара́нее",
     "translation": "beforehand",
     "transliteration": "zaranee",
     "pos": "adverb",
@@ -4973,7 +4973,7 @@ const exampleVocabulary = [
   {
     "id": "vx_415",
     "word": "Звучит весело",
-    "accented": "Звучит весело",
+    "accented": "Звучи́т ве́село",
     "translation": "sounds fun",
     "transliteration": "zvuchit veselo",
     "pos": "adverb",
@@ -4985,7 +4985,7 @@ const exampleVocabulary = [
   {
     "id": "vx_416",
     "word": "Звучит хорошо",
-    "accented": "Звучит хорошо",
+    "accented": "Звучи́т хорошо́",
     "translation": "sounds good",
     "transliteration": "zvuchit khorosho",
     "pos": "adverb",
@@ -5033,7 +5033,7 @@ const exampleVocabulary = [
   {
     "id": "vx_420",
     "word": "Идеально",
-    "accented": "Идеально",
+    "accented": "Идеа́льно",
     "translation": "ideal",
     "transliteration": "ideal'no",
     "pos": "adverb",
@@ -5093,7 +5093,7 @@ const exampleVocabulary = [
   {
     "id": "vx_425",
     "word": "Коротко",
-    "accented": "Коротко",
+    "accented": "Ко́ротко",
     "translation": "shortly",
     "transliteration": "korotko",
     "pos": "adverb",
@@ -5117,7 +5117,7 @@ const exampleVocabulary = [
   {
     "id": "vx_427",
     "word": "Логично",
-    "accented": "Логично",
+    "accented": "Логи́чно",
     "translation": "logically",
     "transliteration": "logichno",
     "pos": "adverb",
@@ -5153,7 +5153,7 @@ const exampleVocabulary = [
   {
     "id": "vx_430",
     "word": "Мимо",
-    "accented": "Мимо",
+    "accented": "Ми́мо",
     "translation": "past",
     "transliteration": "mimo",
     "pos": "adverb",
@@ -5165,7 +5165,7 @@ const exampleVocabulary = [
   {
     "id": "vx_431",
     "word": "Мне надо",
-    "accented": "Мне надо",
+    "accented": "Мне на́до",
     "translation": "I have to",
     "transliteration": "mne nado",
     "pos": "adverb",
@@ -5177,7 +5177,7 @@ const exampleVocabulary = [
   {
     "id": "vx_432",
     "word": "Мне не нужно",
-    "accented": "Мне не нужно",
+    "accented": "Мне не ну́жно",
     "translation": "I don't need",
     "transliteration": "mne ne nuzhno",
     "pos": "adverb",
@@ -5189,7 +5189,7 @@ const exampleVocabulary = [
   {
     "id": "vx_433",
     "word": "Мне нужно",
-    "accented": "Мне нужно",
+    "accented": "Мне ну́жно",
     "translation": "I need to",
     "transliteration": "mne nuzhno",
     "pos": "adverb",
@@ -5201,7 +5201,7 @@ const exampleVocabulary = [
   {
     "id": "vx_434",
     "word": "Мне повезло",
-    "accented": "Мне повезло",
+    "accented": "Мне повезло́",
     "translation": "I got lucky",
     "transliteration": "mne povezlo",
     "pos": "adverb",
@@ -5249,7 +5249,7 @@ const exampleVocabulary = [
   {
     "id": "vx_438",
     "word": "Наверное",
-    "accented": "Наверное",
+    "accented": "Наве́рное",
     "translation": "maybe; probably",
     "transliteration": "navernoe",
     "pos": "adverb",
@@ -5261,7 +5261,7 @@ const exampleVocabulary = [
   {
     "id": "vx_439",
     "word": "Намного больше",
-    "accented": "Намного больше",
+    "accented": "Намно́го бо́льше",
     "translation": "way more",
     "transliteration": "namnogo bol'she",
     "pos": "adverb",
@@ -5285,7 +5285,7 @@ const exampleVocabulary = [
   {
     "id": "vx_441",
     "word": "Начатый",
-    "accented": "Начатый",
+    "accented": "На́чатый",
     "translation": "started smth",
     "transliteration": "nachatyy",
     "pos": "adjective",
@@ -5309,7 +5309,7 @@ const exampleVocabulary = [
   {
     "id": "vx_443",
     "word": "Не каждый",
-    "accented": "Не каждый",
+    "accented": "Не ка́ждый",
     "translation": "not everyone",
     "transliteration": "ne kazhdyy",
     "pos": "phrase",
@@ -5321,7 +5321,7 @@ const exampleVocabulary = [
   {
     "id": "vx_444",
     "word": "Недавно",
-    "accented": "Недавно",
+    "accented": "Неда́вно",
     "translation": "recently",
     "transliteration": "nedavno",
     "pos": "adverb",
@@ -5345,7 +5345,7 @@ const exampleVocabulary = [
   {
     "id": "vx_446",
     "word": "Ничего особенного",
-    "accented": "Ничего особенного",
+    "accented": "Ничего́ осо́бенного",
     "translation": "nothing special",
     "transliteration": "nichego osobennogo",
     "pos": "adverb",
@@ -5381,7 +5381,7 @@ const exampleVocabulary = [
   {
     "id": "vx_449",
     "word": "Обязательно",
-    "accented": "Обязательно",
+    "accented": "Обяза́тельно",
     "translation": "definitely; mandatory",
     "transliteration": "obyazatel'no",
     "pos": "adverb",
@@ -5405,7 +5405,7 @@ const exampleVocabulary = [
   {
     "id": "vx_451",
     "word": "Одно и тоже",
-    "accented": "Одно и тоже",
+    "accented": "Одно́ и то́ же",
     "translation": "the same thing",
     "transliteration": "odno i tozhe",
     "pos": "adverb",
@@ -5429,7 +5429,7 @@ const exampleVocabulary = [
   {
     "id": "vx_453",
     "word": "Определенный, специфический",
-    "accented": "Определенный, специфический",
+    "accented": "Определённый, специфи́ческий",
     "translation": "specific",
     "transliteration": "opredelennyy, spetsificheskiy",
     "pos": "phrase",
@@ -5465,7 +5465,7 @@ const exampleVocabulary = [
   {
     "id": "vx_456",
     "word": "Острожный",
-    "accented": "Острожный",
+    "accented": "Осторо́жный",
     "translation": "careful",
     "transliteration": "ostrozhnyy",
     "pos": "adjective",
@@ -5489,7 +5489,7 @@ const exampleVocabulary = [
   {
     "id": "vx_458",
     "word": "Перемирие",
-    "accented": "Перемирие",
+    "accented": "Переми́рие",
     "translation": "truce",
     "transliteration": "peremirie",
     "pos": "adverb",
@@ -5501,7 +5501,7 @@ const exampleVocabulary = [
   {
     "id": "vx_459",
     "word": "Пирожное",
-    "accented": "Пирожное",
+    "accented": "Пиро́жное",
     "translation": "pastry;",
     "transliteration": "pirozhnoe",
     "pos": "adverb",
@@ -5513,7 +5513,7 @@ const exampleVocabulary = [
   {
     "id": "vx_460",
     "word": "Питание",
-    "accented": "Питание",
+    "accented": "Пита́ние",
     "translation": "power",
     "transliteration": "pitanie",
     "pos": "adverb",
@@ -5525,7 +5525,7 @@ const exampleVocabulary = [
   {
     "id": "vx_461",
     "word": "Подробный",
-    "accented": "Подробный",
+    "accented": "Подро́бный",
     "translation": "detailed",
     "transliteration": "podrobnyy",
     "pos": "adjective",
@@ -5561,7 +5561,7 @@ const exampleVocabulary = [
   {
     "id": "vx_464",
     "word": "Посередине",
-    "accented": "Посередине",
+    "accented": "Посереди́не",
     "translation": "in the middle",
     "transliteration": "poseredine",
     "pos": "adverb",
@@ -5573,7 +5573,7 @@ const exampleVocabulary = [
   {
     "id": "vx_465",
     "word": "Прозрачный",
-    "accented": "Прозрачный",
+    "accented": "Прозра́чный",
     "translation": "see-through",
     "transliteration": "prozrachnyy",
     "pos": "adjective",
@@ -5597,7 +5597,7 @@ const exampleVocabulary = [
   {
     "id": "vx_467",
     "word": "Прохладный",
-    "accented": "Прохладный",
+    "accented": "Прохла́дный",
     "translation": "chilly",
     "transliteration": "prokhladnyy",
     "pos": "adverb",
@@ -5609,7 +5609,7 @@ const exampleVocabulary = [
   {
     "id": "vx_468",
     "word": "Пусто",
-    "accented": "Пусто",
+    "accented": "Пу́сто",
     "translation": "empty",
     "transliteration": "pusto",
     "pos": "adverb",
@@ -5621,7 +5621,7 @@ const exampleVocabulary = [
   {
     "id": "vx_469",
     "word": "Равно",
-    "accented": "Равно",
+    "accented": "Равно́",
     "translation": "equal",
     "transliteration": "ravno",
     "pos": "adverb",
@@ -5645,7 +5645,7 @@ const exampleVocabulary = [
   {
     "id": "vx_471",
     "word": "Русскоговорящий",
-    "accented": "Русскоговорящий",
+    "accented": "Русскоговоря́щий",
     "translation": "Russian-speaking",
     "transliteration": "russkogovoryashchiy",
     "pos": "adjective",
@@ -5669,7 +5669,7 @@ const exampleVocabulary = [
   {
     "id": "vx_473",
     "word": "Семейный",
-    "accented": "Семейный",
+    "accented": "Семе́йный",
     "translation": "family (adjective)",
     "transliteration": "semeynyy",
     "pos": "adverb",
@@ -5681,7 +5681,7 @@ const exampleVocabulary = [
   {
     "id": "vx_474",
     "word": "Скучный",
-    "accented": "Скучный",
+    "accented": "Ску́чный",
     "translation": "boring",
     "transliteration": "skuchnyy",
     "pos": "adjective",
@@ -5705,7 +5705,7 @@ const exampleVocabulary = [
   {
     "id": "vx_476",
     "word": "Следуй за мной",
-    "accented": "Следуй за мной",
+    "accented": "Сле́дуй за мной",
     "translation": "follow me",
     "transliteration": "sleduy za mnoy",
     "pos": "phrase",
@@ -5717,7 +5717,7 @@ const exampleVocabulary = [
   {
     "id": "vx_477",
     "word": "Слепо",
-    "accented": "Слепо",
+    "accented": "Сле́по",
     "translation": "blindly",
     "transliteration": "slepo",
     "pos": "adverb",
@@ -5729,7 +5729,7 @@ const exampleVocabulary = [
   {
     "id": "vx_478",
     "word": "Случайный",
-    "accented": "Случайный",
+    "accented": "Случа́йный",
     "translation": "accidental; random",
     "transliteration": "sluchaynyy",
     "pos": "adjective",
@@ -5741,7 +5741,7 @@ const exampleVocabulary = [
   {
     "id": "vx_479",
     "word": "Сочный",
-    "accented": "Сочный",
+    "accented": "Со́чный",
     "translation": "juicy",
     "transliteration": "sochnyy",
     "pos": "adjective",
@@ -5777,7 +5777,7 @@ const exampleVocabulary = [
   {
     "id": "vx_482",
     "word": "Также",
-    "accented": "Также",
+    "accented": "Та́кже",
     "translation": "also; as well",
     "transliteration": "takzhe",
     "pos": "adverb",
@@ -5789,7 +5789,7 @@ const exampleVocabulary = [
   {
     "id": "vx_483",
     "word": "Такой же",
-    "accented": "Такой же",
+    "accented": "Тако́й же",
     "translation": "the same",
     "transliteration": "takoy zhe",
     "pos": "adverb",
@@ -5801,7 +5801,7 @@ const exampleVocabulary = [
   {
     "id": "vx_484",
     "word": "Тебе",
-    "accented": "Тебе",
+    "accented": "Тебе́",
     "translation": "dative",
     "transliteration": "tebe",
     "pos": "adverb",
@@ -5813,7 +5813,7 @@ const exampleVocabulary = [
   {
     "id": "vx_485",
     "word": "Терпкий",
-    "accented": "Терпкий",
+    "accented": "Те́рпкий",
     "translation": "tart",
     "transliteration": "terpkiy",
     "pos": "adjective",
@@ -5825,7 +5825,7 @@ const exampleVocabulary = [
   {
     "id": "vx_486",
     "word": "Тесно",
-    "accented": "Тесно",
+    "accented": "Те́сно",
     "translation": "tight space",
     "transliteration": "tesno",
     "pos": "adverb",
@@ -5861,7 +5861,7 @@ const exampleVocabulary = [
   {
     "id": "vx_489",
     "word": "Тот же / этот же",
-    "accented": "Тот же / этот же",
+    "accented": "Тот же / э́тот же",
     "translation": "the same",
     "transliteration": "tot zhe / etot zhe",
     "pos": "adverb",
@@ -5873,7 +5873,7 @@ const exampleVocabulary = [
   {
     "id": "vx_490",
     "word": "Тяжелый",
-    "accented": "Тяжелый",
+    "accented": "Тяжёлый",
     "translation": "heavy",
     "transliteration": "tyazhelyy",
     "pos": "adjective",
@@ -5897,7 +5897,7 @@ const exampleVocabulary = [
   {
     "id": "vx_492",
     "word": "Увольнение",
-    "accented": "Увольнение",
+    "accented": "Увольне́ние",
     "translation": "firing",
     "transliteration": "uvol'nenie",
     "pos": "adverb",
@@ -5921,7 +5921,7 @@ const exampleVocabulary = [
   {
     "id": "vx_494",
     "word": "Удобно",
-    "accented": "Удобно",
+    "accented": "Удо́бно",
     "translation": "comfortable; convenient",
     "transliteration": "udobno",
     "pos": "adverb",
@@ -5957,7 +5957,7 @@ const exampleVocabulary = [
   {
     "id": "vx_497",
     "word": "Успешный",
-    "accented": "Успешный",
+    "accented": "Успе́шный",
     "translation": "successfull",
     "transliteration": "uspeshnyy",
     "pos": "adjective",
@@ -5981,7 +5981,7 @@ const exampleVocabulary = [
   {
     "id": "vx_499",
     "word": "Фиксированный",
-    "accented": "Фиксированный",
+    "accented": "Фикси́рованный",
     "translation": "fixed",
     "transliteration": "fiksirovannyy",
     "pos": "adjective",
@@ -5993,7 +5993,7 @@ const exampleVocabulary = [
   {
     "id": "vx_500",
     "word": "Хорошее качество",
-    "accented": "Хорошее качество",
+    "accented": "Хоро́шее ка́чество",
     "translation": "good quality",
     "transliteration": "khoroshee kachestvo",
     "pos": "adverb",
@@ -6029,7 +6029,7 @@ const exampleVocabulary = [
   {
     "id": "vx_503",
     "word": "Эго",
-    "accented": "Эго",
+    "accented": "Э́го",
     "translation": "ego",
     "transliteration": "ego",
     "pos": "adverb",
@@ -6042,7 +6042,4 @@ const exampleVocabulary = [
 
 if (typeof window !== "undefined") {
   window.exampleVocabulary = exampleVocabulary;
-}
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { exampleVocabulary };
 }

@@ -55,6 +55,9 @@ jobs:
       - name: Validate release configuration
         run: npm run test:preflight
 
+      - name: Validate vocabulary, stress marks, and curriculum content
+        run: npm run content:validate
+
       - name: Run logic, E2E & layout tests
         run: npm test
 

@@ -1,435 +1,784 @@
 (function () {
   const PLACEMENT_QUESTIONS = [
-    // A1 (10 Questions)
     {
-      id: 1,
-      level: "A1",
-      question: "What is the English translation of the Russian word 'Привет'?",
-      choices: ["Goodbye", "Thank you", "Hello (informal)", "Please"],
-      answer: "Hello (informal)"
+      "id": 1,
+      "level": "A1",
+      "question": "What is the English translation of the Russian word 'Привет'?",
+      "choices": [
+        "Goodbye",
+        "Thank you",
+        "Hello (informal)",
+        "Please"
+      ],
+      "answer": "Hello (informal)",
+      "skill": "vocabulary"
     },
     {
-      id: 2,
-      level: "A1",
-      question: "Which of these pronouns means 'We' in Russian?",
-      choices: ["Я", "Ты", "Он", "Мы"],
-      answer: "Мы"
+      "id": 2,
+      "level": "A1",
+      "question": "Which of these pronouns means 'We' in Russian?",
+      "choices": [
+        "Я",
+        "Ты",
+        "Он",
+        "Мы"
+      ],
+      "answer": "Мы",
+      "skill": "vocabulary"
     },
     {
-      id: 3,
-      level: "A1",
-      question: "What does the Russian word 'Спасибо' mean?",
-      choices: ["Goodbye", "Thank you", "Hello (informal)", "Please"],
-      answer: "Thank you"
+      "id": 3,
+      "level": "A1",
+      "question": "What does the Russian word 'Спасибо' mean?",
+      "choices": [
+        "Goodbye",
+        "Thank you",
+        "Hello (informal)",
+        "Please"
+      ],
+      "answer": "Thank you",
+      "skill": "vocabulary"
     },
     {
-      id: 4,
-      level: "A1",
-      question: "What does the Russian word 'Книга' mean?",
-      choices: ["Book", "Pen", "Notebook", "Pencil"],
-      answer: "Book"
+      "id": 4,
+      "level": "A1",
+      "question": "What does the Russian word 'Книга' mean?",
+      "choices": [
+        "Book",
+        "Pen",
+        "Notebook",
+        "Pencil"
+      ],
+      "answer": "Book",
+      "skill": "vocabulary"
     },
     {
-      id: 5,
-      level: "A1",
-      question: "Which word means 'Yes' in Russian?",
-      choices: ["Нет", "Да", "И", "Но"],
-      answer: "Да"
+      "id": 5,
+      "level": "A1",
+      "question": "Which word means 'Yes' in Russian?",
+      "choices": [
+        "Нет",
+        "Да",
+        "И",
+        "Но"
+      ],
+      "answer": "Да",
+      "skill": "vocabulary"
     },
     {
-      id: 6,
-      level: "A1",
-      question: "How do you say 'How are you?' in Russian?",
-      choices: ["Как дела?", "Кто это?", "Где это?", "Что это?"],
-      answer: "Как дела?"
+      "id": 6,
+      "level": "A1",
+      "question": "How do you say 'How are you?' in Russian?",
+      "choices": [
+        "Как дела?",
+        "Кто это?",
+        "Где это?",
+        "Что это?"
+      ],
+      "answer": "Как дела?",
+      "skill": "comprehension"
     },
     {
-      id: 7,
-      level: "A1",
-      question: "Translate 'What is your name?' (informal) to Russian:",
-      choices: ["Как тебя зовут?", "Как вас зовут?", "Кто ты?", "Как дела?"],
-      answer: "Как тебя зовут?"
+      "id": 7,
+      "level": "A1",
+      "question": "Translate 'What is your name?' (informal) to Russian:",
+      "choices": [
+        "Как тебя зовут?",
+        "Как вас зовут?",
+        "Кто ты?",
+        "Как дела?"
+      ],
+      "answer": "Как тебя зовут?",
+      "skill": "comprehension"
     },
     {
-      id: 8,
-      level: "A1",
-      question: "Choose the correct translation: 'I speak Russian.'",
-      choices: ["Я говорю по-русски", "Я знаю по-русски", "Я пишу по-русски", "Я читаю по-русски"],
-      answer: "Я говорю по-русски"
+      "id": 8,
+      "level": "A1",
+      "question": "Choose the correct translation: 'I speak Russian.'",
+      "choices": [
+        "Я говорю по-русски",
+        "Я знаю по-русски",
+        "Я пишу по-русски",
+        "Я читаю по-русски"
+      ],
+      "answer": "Я говорю по-русски",
+      "skill": "comprehension"
     },
     {
-      id: 9,
-      level: "A1",
-      question: "What does 'Мама' mean?",
-      choices: ["Mother", "Father", "Sister", "Brother"],
-      answer: "Mother"
+      "id": 9,
+      "level": "A1",
+      "question": "What does 'Мама' mean?",
+      "choices": [
+        "Mother",
+        "Father",
+        "Sister",
+        "Brother"
+      ],
+      "answer": "Mother",
+      "skill": "vocabulary"
     },
     {
-      id: 10,
-      level: "A1",
-      question: "Which phrase means 'Goodbye' in Russian?",
-      choices: ["До свидания", "Пожалуйста", "Привет", "Здравствуйте"],
-      answer: "До свидания"
-    },
-
-    // A2 (10 Questions)
-    {
-      id: 11,
-      level: "A2",
-      question: "Identify the correct form of the adjective in: 'Это _____ книга.'",
-      choices: ["новый", "новое", "новая", "новые"],
-      answer: "новая"
+      "id": 10,
+      "level": "A1",
+      "question": "Which phrase means 'Goodbye' in Russian?",
+      "choices": [
+        "До свидания",
+        "Пожалуйста",
+        "Привет",
+        "Здравствуйте"
+      ],
+      "answer": "До свидания",
+      "skill": "vocabulary"
     },
     {
-      id: 12,
-      level: "A2",
-      question: "How do you say 'Where is the station?' in Russian?",
-      choices: ["Где вокзал?", "Как дела?", "Где метро?", "Кто это?"],
-      answer: "Где вокзал?"
+      "id": 11,
+      "level": "A2",
+      "question": "Identify the correct form of the adjective in: 'Это _____ книга.'",
+      "choices": [
+        "новый",
+        "новое",
+        "новая",
+        "новые"
+      ],
+      "answer": "новая",
+      "skill": "cases"
     },
     {
-      id: 13,
-      level: "A2",
-      question: "Complete the sentence: 'Он _____ говорит по-русски.' (He speaks Russian well)",
-      choices: ["хорошо", "хороший", "хорошие", "хорошая"],
-      answer: "хорошо"
+      "id": 12,
+      "level": "A2",
+      "question": "How do you say 'Where is the station?' in Russian?",
+      "choices": [
+        "Где вокзал?",
+        "Как дела?",
+        "Где метро?",
+        "Кто это?"
+      ],
+      "answer": "Где вокзал?",
+      "skill": "comprehension"
     },
     {
-      id: 14,
-      level: "A2",
-      question: "Choose the correct preposition: 'Я живу _____ Москве.' (I live in Moscow)",
-      choices: ["в", "на", "о", "к"],
-      answer: "в"
+      "id": 13,
+      "level": "A2",
+      "question": "Complete the sentence: 'Он _____ говорит по-русски.' (He speaks Russian well)",
+      "choices": [
+        "хорошо",
+        "хороший",
+        "хорошие",
+        "хорошая"
+      ],
+      "answer": "хорошо",
+      "skill": "vocabulary"
     },
     {
-      id: 15,
-      level: "A2",
-      question: "Choose the correct form of the pronoun: '_____ нравится эта музыка.' (I like this music)",
-      choices: ["Я", "Меня", "Мне", "Мной"],
-      answer: "Мне"
+      "id": 14,
+      "level": "A2",
+      "question": "Choose the correct preposition: 'Я живу _____ Москве.' (I live in Moscow)",
+      "choices": [
+        "в",
+        "на",
+        "о",
+        "к"
+      ],
+      "answer": "в",
+      "skill": "cases"
     },
     {
-      id: 16,
-      level: "A2",
-      question: "Complete the sentence: 'Мы _____ в кино.' (We are going to the cinema)",
-      choices: ["идём", "ходим", "едем", "ездим"],
-      answer: "идём"
+      "id": 15,
+      "level": "A2",
+      "question": "Choose the correct form of the pronoun: '_____ нравится эта музыка.' (I like this music)",
+      "choices": [
+        "Я",
+        "Меня",
+        "Мне",
+        "Мной"
+      ],
+      "answer": "Мне",
+      "skill": "cases"
     },
     {
-      id: 17,
-      level: "A2",
-      question: "Complete the sentence: 'Мой брат — _____.' (My brother is a student)",
-      choices: ["студент", "студенты", "студентка", "студентом"],
-      answer: "студент"
+      "id": 16,
+      "level": "A2",
+      "question": "Complete the sentence: 'Мы _____ в кино.' (We are going to the cinema)",
+      "choices": [
+        "идём",
+        "ходим",
+        "едем",
+        "ездим"
+      ],
+      "answer": "идём",
+      "skill": "verbs"
     },
     {
-      id: 18,
-      level: "A2",
-      question: "Complete the sentence: 'Она пьёт _____.' (She drinks tea)",
-      choices: ["чай", "чая", "чаю", "чаем"],
-      answer: "чай"
+      "id": 17,
+      "level": "A2",
+      "question": "Complete the sentence: 'Мой брат — _____.' (My brother is a student)",
+      "choices": [
+        "студент",
+        "студенты",
+        "студентка",
+        "студентом"
+      ],
+      "answer": "студент",
+      "skill": "cases"
     },
     {
-      id: 19,
-      level: "A2",
-      question: "Choose the correct form of the adjective: 'Это _____ город.' (This is a beautiful city)",
-      choices: ["красивый", "красивая", "красивое", "красивые"],
-      answer: "красивый"
+      "id": 18,
+      "level": "A2",
+      "question": "Complete the sentence: 'Она пьёт _____.' (She drinks tea)",
+      "choices": [
+        "чай",
+        "чая",
+        "чаю",
+        "чаем"
+      ],
+      "answer": "чай",
+      "skill": "cases"
     },
     {
-      id: 20,
-      level: "A2",
-      question: "Choose the correct phrase for 'I have a cat':",
-      choices: ["У меня есть кошка", "Я имею кошку", "Мне есть кошка", "У меня кошка есть"],
-      answer: "У меня есть кошка"
-    },
-
-    // B1 (10 Questions)
-    {
-      id: 21,
-      level: "B1",
-      question: "Which grammatical case is used after the preposition 'без' (without)?",
-      choices: ["Nominative", "Genitive", "Accusative", "Dative"],
-      answer: "Genitive"
+      "id": 19,
+      "level": "A2",
+      "question": "Choose the correct form of the adjective: 'Это _____ город.' (This is a beautiful city)",
+      "choices": [
+        "красивый",
+        "красивая",
+        "красивое",
+        "красивые"
+      ],
+      "answer": "красивый",
+      "skill": "cases"
     },
     {
-      id: 22,
-      level: "B1",
-      question: "Complete the sentence with the correct verb form: 'Он _____ книгу весь вечер.' (He was reading)",
-      choices: ["читал", "читать", "прочитает", "прочитал"],
-      answer: "читал"
+      "id": 20,
+      "level": "A2",
+      "question": "Choose the correct phrase for 'I have a cat':",
+      "choices": [
+        "У меня есть кошка",
+        "Я имею кошку",
+        "Мне есть кошка",
+        "У меня кошка есть"
+      ],
+      "answer": "У меня есть кошка",
+      "skill": "comprehension"
     },
     {
-      id: 23,
-      level: "B1",
-      question: "Choose the correct preposition: 'Мы встретимся _____ субботу.' (We will meet on Saturday)",
-      choices: ["в", "на", "о", "с"],
-      answer: "в"
+      "id": 21,
+      "level": "B1",
+      "question": "Which grammatical case is used after the preposition 'без' (without)?",
+      "choices": [
+        "Nominative",
+        "Genitive",
+        "Accusative",
+        "Dative"
+      ],
+      "answer": "Genitive",
+      "skill": "cases"
     },
     {
-      id: 24,
-      level: "B1",
-      question: "Choose the correct pronoun form: 'Я позвоню _____ завтра.' (I will call you tomorrow)",
-      choices: ["тебя", "тобой", "тебе", "о тебе"],
-      answer: "тебе"
+      "id": 22,
+      "level": "B1",
+      "question": "Complete the sentence with the correct verb form: 'Он _____ книгу весь вечер.' (He was reading)",
+      "choices": [
+        "читал",
+        "читать",
+        "прочитает",
+        "прочитал"
+      ],
+      "answer": "читал",
+      "skill": "verbs"
     },
     {
-      id: 25,
-      level: "B1",
-      question: "Complete the sentence: 'Она интересуется _____.' (She is interested in music)",
-      choices: ["музыка", "музыку", "музыкой", "музыке"],
-      answer: "музыкой"
+      "id": 23,
+      "level": "B1",
+      "question": "Choose the correct preposition: 'Мы встретимся _____ субботу.' (We will meet on Saturday)",
+      "choices": [
+        "в",
+        "на",
+        "о",
+        "с"
+      ],
+      "answer": "в",
+      "skill": "cases"
     },
     {
-      id: 26,
-      level: "B1",
-      question: "Complete the sentence: 'Они уже _____ статью.' (They have already read/finished the article)",
-      choices: ["читали", "прочитали", "будут читать", "прочитают"],
-      answer: "прочитали"
+      "id": 24,
+      "level": "B1",
+      "question": "Choose the correct pronoun form: 'Я позвоню _____ завтра.' (I will call you tomorrow)",
+      "choices": [
+        "тебя",
+        "тобой",
+        "тебе",
+        "о тебе"
+      ],
+      "answer": "тебе",
+      "skill": "cases"
     },
     {
-      id: 27,
-      level: "B1",
-      question: "Choose the correct imperative: '_____ мне этот карандаш, пожалуйста.' (Give)",
-      choices: ["Дай", "Дайте", "Давай", "Давать"],
-      answer: "Дай"
+      "id": 25,
+      "level": "B1",
+      "question": "Complete the sentence: 'Она интересуется _____.' (She is interested in music)",
+      "choices": [
+        "музыка",
+        "музыку",
+        "музыкой",
+        "музыке"
+      ],
+      "answer": "музыкой",
+      "skill": "cases"
     },
     {
-      id: 28,
-      level: "B1",
-      question: "Complete the sentence: 'Он _____ своего брата.' (He is older than his brother)",
-      choices: ["старше", "более старый", "самый старый", "старее"],
-      answer: "старше"
+      "id": 26,
+      "level": "B1",
+      "question": "Complete the sentence: 'Они уже _____ статью.' (They have already read/finished the article)",
+      "choices": [
+        "читали",
+        "прочитали",
+        "будут читать",
+        "прочитают"
+      ],
+      "answer": "прочитали",
+      "skill": "verbs"
     },
     {
-      id: 29,
-      level: "B1",
-      question: "Complete the sentence: 'Если завтра _____ хорошая погода, мы пойдём гулять.'",
-      choices: ["будет", "есть", "была", "будем"],
-      answer: "будет"
+      "id": 27,
+      "level": "B1",
+      "question": "Choose the correct imperative: '_____ мне этот карандаш, пожалуйста.' (Give)",
+      "choices": [
+        "Дай",
+        "Дайте",
+        "Давай",
+        "Давать"
+      ],
+      "answer": "Дай",
+      "skill": "verbs"
     },
     {
-      id: 30,
-      level: "B1",
-      question: "Complete the sentence: 'Я часто _____ на метро.' (I often ride/go by metro)",
-      choices: ["еду", "езжу", "хожу", "иду"],
-      answer: "езжу"
-    },
-
-    // B2 (10 Questions)
-    {
-      id: 31,
-      level: "B2",
-      question: "Choose the correct verb of motion: 'Каждое утро я _____ в школу пешком.' (I walk)",
-      choices: ["иду", "хожу", "еду", "езжу"],
-      answer: "хожу"
+      "id": 28,
+      "level": "B1",
+      "question": "Complete the sentence: 'Он _____ своего брата.' (He is older than his brother)",
+      "choices": [
+        "старше",
+        "более старый",
+        "самый старый",
+        "старее"
+      ],
+      "answer": "старше",
+      "skill": "vocabulary"
     },
     {
-      id: 32,
-      level: "B2",
-      question: "Complete the sentence: 'Девочка, _____ книгу у окна, была очень внимательна.' (reading)",
-      choices: ["читающая", "читающий", "читающее", "читающие"],
-      answer: "читающая"
+      "id": 29,
+      "level": "B1",
+      "question": "Complete the sentence: 'Если завтра _____ хорошая погода, мы пойдём гулять.'",
+      "choices": [
+        "будет",
+        "есть",
+        "была",
+        "будем"
+      ],
+      "answer": "будет",
+      "skill": "verbs"
     },
     {
-      id: 33,
-      level: "B2",
-      question: "Choose the correct conditional form: 'Если бы я знал, я бы _____.' (came/would have come)",
-      choices: ["пришёл", "приду", "приходить", "пришли"],
-      answer: "пришёл"
+      "id": 30,
+      "level": "B1",
+      "question": "Complete the sentence: 'Я часто _____ на метро.' (I often ride/go by metro)",
+      "choices": [
+        "еду",
+        "езжу",
+        "хожу",
+        "иду"
+      ],
+      "answer": "езжу",
+      "skill": "verbs"
     },
     {
-      id: 34,
-      level: "B2",
-      question: "Complete the sentence with the correct verb of motion: 'Он _____ домой очень поздно вчера.' (He came/arrived)",
-      choices: ["шёл", "пришёл", "пошёл", "ходил"],
-      answer: "пришёл"
+      "id": 31,
+      "level": "B2",
+      "question": "Choose the correct verb of motion: 'Каждое утро я _____ в школу пешком.' (I walk)",
+      "choices": [
+        "иду",
+        "хожу",
+        "еду",
+        "езжу"
+      ],
+      "answer": "хожу",
+      "skill": "verbs"
     },
     {
-      id: 35,
-      level: "B2",
-      question: "Complete the sentence: 'Она пишет письмо _____.' (She writes a letter with a pen)",
-      choices: ["ручка", "ручку", "ручкой", "ручке"],
-      answer: "ручкой"
+      "id": 32,
+      "level": "B2",
+      "question": "Complete the sentence: 'Девочка, _____ книгу у окна, была очень внимательна.' (reading)",
+      "choices": [
+        "читающая",
+        "читающий",
+        "читающее",
+        "читающие"
+      ],
+      "answer": "читающая",
+      "skill": "verbs"
     },
     {
-      id: 36,
-      level: "B2",
-      question: "Choose the correct pronoun form: 'Мы очень рады _____ успеху.' (We are very glad of your success)",
-      choices: ["вашего", "вашему", "вашим", "вашем"],
-      answer: "вашему"
+      "id": 33,
+      "level": "B2",
+      "question": "Choose the correct conditional form: 'Если бы я знал, я бы _____.' (came/would have come)",
+      "choices": [
+        "пришёл",
+        "приду",
+        "приходить",
+        "пришли"
+      ],
+      "answer": "пришёл",
+      "skill": "verbs"
     },
     {
-      id: 37,
-      level: "B2",
-      question: "Complete the sentence: 'Он _____ помочь нам.' (He agreed to help us)",
-      choices: ["согласился", "согласилась", "согласились", "согласиться"],
-      answer: "согласился"
+      "id": 34,
+      "level": "B2",
+      "question": "Complete the sentence with the correct verb of motion: 'Он _____ домой очень поздно вчера.' (He came/arrived)",
+      "choices": [
+        "шёл",
+        "пришёл",
+        "пошёл",
+        "ходил"
+      ],
+      "answer": "пришёл",
+      "skill": "verbs"
     },
     {
-      id: 38,
-      level: "B2",
-      question: "Complete the sentence: 'Этот фильм _____ посмотреть.' (This movie is worth watching)",
-      choices: ["стоит", "должен", "нужно", "может"],
-      answer: "стоит"
+      "id": 35,
+      "level": "B2",
+      "question": "Complete the sentence: 'Она пишет письмо _____.' (She writes a letter with a pen)",
+      "choices": [
+        "ручка",
+        "ручку",
+        "ручкой",
+        "ручке"
+      ],
+      "answer": "ручкой",
+      "skill": "cases"
     },
     {
-      id: 39,
-      level: "B2",
-      question: "Complete the sentence: 'Я _____ вставать рано утром.' (I got used to)",
-      choices: ["привык", "привыкла", "привыкли", "привыкнуть"],
-      answer: "привык"
+      "id": 36,
+      "level": "B2",
+      "question": "Choose the correct pronoun form: 'Мы очень рады _____ успеху.' (We are very glad of your success)",
+      "choices": [
+        "вашего",
+        "вашему",
+        "вашим",
+        "вашем"
+      ],
+      "answer": "вашему",
+      "skill": "cases"
     },
     {
-      id: 40,
-      level: "B2",
-      question: "Complete the sentence: '_____ дождь, мы пошли гулять.' (Despite the rain)",
-      choices: ["Несмотря на", "Из-за", "Благодаря", "В связи с"],
-      answer: "Несмотря на"
-    },
-
-    // C1 (10 Questions)
-    {
-      id: 41,
-      level: "C1",
-      question: "Choose the correct verbal adverb (gerund): '_____, я встретил друга.' (While walking down the street)",
-      choices: ["Идя по улице", "Ходя по улице", "Шёл по улице", "Прогулявшись по улице"],
-      answer: "Идя по улице"
+      "id": 37,
+      "level": "B2",
+      "question": "Complete the sentence: 'Он _____ помочь нам.' (He agreed to help us)",
+      "choices": [
+        "согласился",
+        "согласилась",
+        "согласились",
+        "согласиться"
+      ],
+      "answer": "согласился",
+      "skill": "verbs"
     },
     {
-      id: 42,
-      level: "C1",
-      question: "Choose the correct collective numeral: 'У неё _____ детей.' (three children)",
-      choices: ["трое", "три", "тремя", "троих"],
-      answer: "трое"
+      "id": 38,
+      "level": "B2",
+      "question": "Complete the sentence: 'Этот фильм _____ посмотреть.' (This movie is worth watching)",
+      "choices": [
+        "стоит",
+        "должен",
+        "нужно",
+        "может"
+      ],
+      "answer": "стоит",
+      "skill": "vocabulary"
     },
     {
-      id: 43,
-      level: "C1",
-      question: "Complete the sentence with the correct preposition: 'Он работает _____ фабрике.' (at the factory)",
-      choices: ["на", "в", "при", "у"],
-      answer: "на"
+      "id": 39,
+      "level": "B2",
+      "question": "Complete the sentence: 'Я _____ вставать рано утром.' (I got used to)",
+      "choices": [
+        "привык",
+        "привыкла",
+        "привыкли",
+        "привыкнуть"
+      ],
+      "answer": "привык",
+      "skill": "vocabulary"
     },
     {
-      id: 44,
-      level: "C1",
-      question: "Choose the correct passive participle form: 'Решение, _____ на собрании, устроило всех.' (taken/adopted)",
-      choices: ["принятое", "принятый", "принятая", "принятые"],
-      answer: "принятое"
+      "id": 40,
+      "level": "B2",
+      "question": "Complete the sentence: '_____ дождь, мы пошли гулять.' (Despite the rain)",
+      "choices": [
+        "Несмотря на",
+        "Из-за",
+        "Благодаря",
+        "В связи с"
+      ],
+      "answer": "Несмотря на",
+      "skill": "comprehension"
     },
     {
-      id: 45,
-      level: "C1",
-      question: "Choose the correct preposition: '_____ часа мы обсуждали новый план.' (During / In the course of)",
-      choices: ["В течение", "В течении", "За время", "В продолжении"],
-      answer: "В течение"
+      "id": 41,
+      "level": "C1",
+      "question": "Choose the correct verbal adverb (gerund): '_____, я встретил друга.' (While walking down the street)",
+      "choices": [
+        "Идя по улице",
+        "Ходя по улице",
+        "Шёл по улице",
+        "Прогулявшись по улице"
+      ],
+      "answer": "Идя по улице",
+      "skill": "verbs"
     },
     {
-      id: 46,
-      level: "C1",
-      question: "Choose the correct preposition: '_____ помощи друга, я сдал сложный экзамен.' (Thanks to)",
-      choices: ["Благодаря", "Из-за", "Несмотря на", "Вследствие"],
-      answer: "Благодаря"
+      "id": 42,
+      "level": "C1",
+      "question": "Choose the correct collective numeral: 'У неё _____ детей.' (three children)",
+      "choices": [
+        "трое",
+        "три",
+        "тремя",
+        "троих"
+      ],
+      "answer": "трое",
+      "skill": "cases"
     },
     {
-      id: 47,
-      level: "C1",
-      question: "Complete the sentence: 'Он говорит так, _____ знает абсолютно всё.' (as if)",
-      choices: ["будто", "что", "чтобы", "как"],
-      answer: "будто"
+      "id": 43,
+      "level": "C1",
+      "question": "Complete the sentence with the correct preposition: 'Он работает _____ фабрике.' (at the factory)",
+      "choices": [
+        "на",
+        "в",
+        "при",
+        "у"
+      ],
+      "answer": "на",
+      "skill": "cases"
     },
     {
-      id: 48,
-      level: "C1",
-      question: "Complete the impersonal sentence: 'Мне не _____.' (I don't feel like sleeping)",
-      choices: ["спится", "хочется спать", "сплю", "спать"],
-      answer: "спится"
+      "id": 44,
+      "level": "C1",
+      "question": "Choose the correct passive participle form: 'Решение, _____ на собрании, устроило всех.' (taken/adopted)",
+      "choices": [
+        "принятое",
+        "принятый",
+        "принятая",
+        "принятые"
+      ],
+      "answer": "принятое",
+      "skill": "verbs"
     },
     {
-      id: 49,
-      level: "C1",
-      question: "Complete the sentence with the correct preposition: 'Она сделала это _____ своей семьи.' (for the sake of)",
-      choices: ["ради", "для", "за", "ради интересов"],
-      answer: "ради"
+      "id": 45,
+      "level": "C1",
+      "question": "Choose the correct preposition: '_____ часа мы обсуждали новый план.' (During / In the course of)",
+      "choices": [
+        "В течение",
+        "В течении",
+        "За время",
+        "В продолжении"
+      ],
+      "answer": "В течение",
+      "skill": "cases"
     },
     {
-      id: 50,
-      level: "C1",
-      question: "Complete the double conjunction: 'Чем больше я учусь, _____ лучше понимаю русский язык.'",
-      choices: ["тем", "то", "так", "чем"],
-      answer: "тем"
-    },
-
-    // C2 (10 Questions)
-    {
-      id: 51,
-      level: "C2",
-      question: "Complete the sentence: 'Она не _____ меня в свои дальнейшие планы.' (did not initiate/let in)",
-      choices: ["посвятила", "посвятил", "посвятить", "посвятили"],
-      answer: "посвятила"
+      "id": 46,
+      "level": "C1",
+      "question": "Choose the correct preposition: '_____ помощи друга, я сдал сложный экзамен.' (Thanks to)",
+      "choices": [
+        "Благодаря",
+        "Из-за",
+        "Несмотря на",
+        "Вследствие"
+      ],
+      "answer": "Благодаря",
+      "skill": "cases"
     },
     {
-      id: 52,
-      level: "C2",
-      question: "Choose the correct particle: 'Как он _____ старался, ничего не выходило.' (No matter how hard he tried)",
-      choices: ["ни", "не", "ли", "бы"],
-      answer: "ни"
+      "id": 47,
+      "level": "C1",
+      "question": "Complete the sentence: 'Он говорит так, _____ знает абсолютно всё.' (as if)",
+      "choices": [
+        "будто",
+        "что",
+        "чтобы",
+        "как"
+      ],
+      "answer": "будто",
+      "skill": "comprehension"
     },
     {
-      id: 53,
-      level: "C2",
-      question: "Complete the idiom: 'Он сказал мне правду в _____.' (He told me the truth to my face)",
-      choices: ["глаза", "лицо", "лоб", "уши"],
-      answer: "глаза"
+      "id": 48,
+      "level": "C1",
+      "question": "Complete the impersonal sentence: 'Мне не _____.' (I don't feel like sleeping)",
+      "choices": [
+        "спится",
+        "хочется спать",
+        "сплю",
+        "спать"
+      ],
+      "answer": "спится",
+      "skill": "cases"
     },
     {
-      id: 54,
-      level: "C2",
-      question: "Complete the sentence: 'Он _____ приедет сегодня.' (He is unlikely/hardly going to arrive today)",
-      choices: ["вряд ли", "едва ли", "почти не", "навряд"],
-      answer: "вряд ли"
+      "id": 49,
+      "level": "C1",
+      "question": "Complete the sentence with the correct preposition: 'Она сделала это _____ своей семьи.' (for the sake of)",
+      "choices": [
+        "ради",
+        "для",
+        "за",
+        "ради интересов"
+      ],
+      "answer": "ради",
+      "skill": "cases"
     },
     {
-      id: 55,
-      level: "C2",
-      question: "Choose the correct conditional phrasing: '_____ глупо отказываться от такого предложения.' (It would be)",
-      choices: ["Было бы", "Есть", "Будет", "Было"],
-      answer: "Было бы"
+      "id": 50,
+      "level": "C1",
+      "question": "Complete the double conjunction: 'Чем больше я учусь, _____ лучше понимаю русский язык.'",
+      "choices": [
+        "тем",
+        "то",
+        "так",
+        "чем"
+      ],
+      "answer": "тем",
+      "skill": "comprehension"
     },
     {
-      id: 56,
-      level: "C2",
-      question: "Complete the idiom: 'Давай сделаем это во что бы то _____.' (at all costs / no matter what)",
-      choices: ["ни стало", "не стало", "ни было", "не было"],
-      answer: "ни стало"
+      "id": 51,
+      "level": "C2",
+      "question": "Complete the sentence: 'Она не _____ меня в свои дальнейшие планы.' (did not initiate/let in)",
+      "choices": [
+        "посвятила",
+        "посвятил",
+        "посвятить",
+        "посвятили"
+      ],
+      "answer": "посвятила",
+      "skill": "verbs"
     },
     {
-      id: 57,
-      level: "C2",
-      question: "Complete the idiom: 'В этой статье речь _____ о глобальном потеплении.' (It is about / The issue is)",
-      choices: ["идёт", "говорится", "пишется", "ведет"],
-      answer: "идёт"
+      "id": 52,
+      "level": "C2",
+      "question": "Choose the correct particle: 'Как он _____ старался, ничего не выходило.' (No matter how hard he tried)",
+      "choices": [
+        "ни",
+        "не",
+        "ли",
+        "бы"
+      ],
+      "answer": "ни",
+      "skill": "comprehension"
     },
     {
-      id: 58,
-      level: "C2",
-      question: "Complete the idiom: 'Она сделала _____, что не заметила нас.' (She pretended)",
-      choices: ["вид", "форму", "маску", "лицо"],
-      answer: "вид"
+      "id": 53,
+      "level": "C2",
+      "question": "Complete the idiom: 'Он сказал мне правду в _____.' (He told me the truth to my face)",
+      "choices": [
+        "глаза",
+        "лицо",
+        "лоб",
+        "уши"
+      ],
+      "answer": "глаза",
+      "skill": "comprehension"
     },
     {
-      id: 59,
-      level: "C2",
-      question: "Choose the correct particle: 'Что бы _____ случилось, сохраняй спокойствие.' (Whatever happens)",
-      choices: ["ни", "не", "ли", "бы"],
-      answer: "ни"
+      "id": 54,
+      "level": "C2",
+      "question": "Complete the sentence: 'Он _____ приедет сегодня.' (He is unlikely/hardly going to arrive today)",
+      "choices": [
+        "вряд ли",
+        "едва ли",
+        "почти не",
+        "навряд"
+      ],
+      "answer": "вряд ли",
+      "skill": "vocabulary"
     },
     {
-      id: 60,
-      level: "C2",
-      question: "Complete the impersonal idiom: 'Ему _____.' (He feels under the weather / sick)",
-      choices: ["нездоровится", "болеет", "плохо", "нездоровится ему"],
-      answer: "нездоровится"
+      "id": 55,
+      "level": "C2",
+      "question": "Choose the correct conditional phrasing: '_____ глупо отказываться от такого предложения.' (It would be)",
+      "choices": [
+        "Было бы",
+        "Есть",
+        "Будет",
+        "Было"
+      ],
+      "answer": "Было бы",
+      "skill": "verbs"
+    },
+    {
+      "id": 56,
+      "level": "C2",
+      "question": "Complete the idiom: 'Давай сделаем это во что бы то _____.' (at all costs / no matter what)",
+      "choices": [
+        "ни стало",
+        "не стало",
+        "ни было",
+        "не было"
+      ],
+      "answer": "ни стало",
+      "skill": "comprehension"
+    },
+    {
+      "id": 57,
+      "level": "C2",
+      "question": "Complete the idiom: 'В этой статье речь _____ о глобальном потеплении.' (It is about / The issue is)",
+      "choices": [
+        "идёт",
+        "говорится",
+        "пишется",
+        "ведет"
+      ],
+      "answer": "идёт",
+      "skill": "comprehension"
+    },
+    {
+      "id": 58,
+      "level": "C2",
+      "question": "Complete the idiom: 'Она сделала _____, что не заметила нас.' (She pretended)",
+      "choices": [
+        "вид",
+        "форму",
+        "маску",
+        "лицо"
+      ],
+      "answer": "вид",
+      "skill": "vocabulary"
+    },
+    {
+      "id": 59,
+      "level": "C2",
+      "question": "Choose the correct particle: 'Что бы _____ случилось, сохраняй спокойствие.' (Whatever happens)",
+      "choices": [
+        "ни",
+        "не",
+        "ли",
+        "бы"
+      ],
+      "answer": "ни",
+      "skill": "comprehension"
+    },
+    {
+      "id": 60,
+      "level": "C2",
+      "question": "Complete the impersonal idiom: 'Ему _____.' (He feels under the weather / sick)",
+      "choices": [
+        "нездоровится",
+        "болеет",
+        "плохо",
+        "нездоровится ему"
+      ],
+      "answer": "нездоровится",
+      "skill": "comprehension"
     }
   ];
 
@@ -437,6 +786,7 @@
   let currentQuestionIndex = 0; // 0 to 49
   let correctAnswersCount = 0;
   let correctByLevel = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+  let statsBySkill = {};
   let currentQuestion = null;
   let pendingPlacement = null; // { level, xp }
 
@@ -495,6 +845,7 @@
     currentQuestionIndex = 0;
     correctAnswersCount = 0;
     correctByLevel = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+    statsBySkill = { vocabulary: { c: 0, t: 0 }, cases: { c: 0, t: 0 }, verbs: { c: 0, t: 0 }, comprehension: { c: 0, t: 0 } };
     pendingPlacement = null;
 
     // Reset views
@@ -541,6 +892,7 @@
     currentQuestionIndex = 0;
     correctAnswersCount = 0;
     correctByLevel = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+    statsBySkill = { vocabulary: { c: 0, t: 0 }, cases: { c: 0, t: 0 }, verbs: { c: 0, t: 0 }, comprehension: { c: 0, t: 0 } };
     pendingPlacement = null;
 
     document.getElementById("placement-intro-view").style.display = "none";
@@ -605,9 +957,13 @@
     const isCorrect = choice === q.answer;
     const animationsEnabled = window.SRS ? window.SRS.getSetting("animationsEnabled", true) : true;
 
+    const sk = q.skill || "vocabulary";
+    if (!statsBySkill[sk]) statsBySkill[sk] = { c: 0, t: 0 };
+    statsBySkill[sk].t++;
     if (isCorrect) {
       correctAnswersCount++;
       correctByLevel[q.level]++;
+      statsBySkill[sk].c++;
       selectedBtn.classList.add("correct-glow");
       if (window.AudioEngine) window.AudioEngine.playSuccess();
       if (animationsEnabled && window.showConfettiBurst) {
@@ -699,6 +1055,20 @@
     document.getElementById("placement-result-avatar").innerText = avatar;
     document.getElementById("placement-result-title").innerText = `Level Assessed: ${level}!`;
     document.getElementById("placement-result-text").innerText = desc;
+    let skillBox = document.getElementById("placement-skill-breakdown");
+    if (!skillBox) {
+      skillBox = document.createElement("div");
+      skillBox.id = "placement-skill-breakdown";
+      skillBox.className = "placement-skill-breakdown";
+      document.getElementById("placement-result-text").insertAdjacentElement("afterend", skillBox);
+    }
+    const skillLabels = { vocabulary: "Vocabulary", cases: "Cases & Endings", verbs: "Verbs & Aspects", comprehension: "Phrases & Reading" };
+    skillBox.innerHTML = Object.entries(statsBySkill)
+      .filter(([, s]) => s.t > 0)
+      .map(([k, s]) => {
+        const pct = Math.round((s.c / s.t) * 100);
+        return `<div class="skill-bar-row"><span>${skillLabels[k] || k}</span><strong>${s.c}/${s.t} (${pct}%)</strong><div class="skill-bar-track"><div class="skill-bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join("");
 
     const answeredQuestions = selectedQuestions.slice(0, answeredTotal);
     const bandResults = levels.map(band => ({

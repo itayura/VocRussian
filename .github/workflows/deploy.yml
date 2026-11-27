@@ -8,6 +8,13 @@ on:
       - 'supabase/functions/**'
       - 'supabase/migrations/**'
       - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      sync_media:
+        description: Upload visual/audio media assets to Supabase Storage (privyetik-media)
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   deploy:
@@ -85,7 +92,7 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           CLEAN_PROJECT_ID=$(python3 -c "import os, re; value = os.environ['SUPABASE_PROJECT_ID']; match = re.search(r'[a-zA-Z0-9]{20}', value); print(match.group(0) if match else value.strip())")
-          for FUNCTION_NAME in add-word ai-grammar generate-sentence delete-account; do
+          for FUNCTION_NAME in add-word ai-grammar ai-roleplay generate-sentence delete-account; do
             supabase functions deploy "$FUNCTION_NAME" --no-verify-jwt --project-ref "$CLEAN_PROJECT_ID"
           done
 
@@ -147,3 +154,12 @@ jobs:
                   raise RuntimeError(f'Account deletion authentication failed with HTTP {error.code}')
               print('Account deletion rejects an invalid bearer token successfully')
           "
+
+      - name: Sync Media Assets to Supabase Storage (Optional Manual Run)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.sync_media }}
+        env:
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_REMINDERS_SECRET_KEY }}
+        run: |
+          CLEAN_PROJECT_ID=$(python3 -c "import os, re; value = os.environ['SUPABASE_PROJECT_ID']; match = re.search(r'[a-zA-Z0-9]{20}', value); print(match.group(0) if match else value.strip())")
+          SUPABASE_URL="https://${CLEAN_PROJECT_ID}.supabase.co" node scripts/upload-media-supabase.js

@@ -191,6 +191,11 @@
       return textToTranslate;
     }
 
+    if (sourceLang === "ru" && window.PrivyetikI18n && typeof window.PrivyetikI18n.getOfflineTranslation === "function") {
+      const offlineHit = window.PrivyetikI18n.getOfflineTranslation(cardId, targetLang);
+      if (offlineHit) return offlineHit;
+    }
+
     let cache = {};
     try {
       cache = JSON.parse(localStorage.getItem("voc_translations_cache")) || {};
@@ -764,6 +769,7 @@
   let sessionIndex = 0;
   let currentStudyMode = "flashcard"; // 'flashcard' | 'choice' | 'writing'
   let currentStudyReverse = false;    // true = Native → Russian direction
+  let currentStudyAudioFirst = false; // true = Hide Russian prompt until revealed (listening practice)
   let sessionXpGained = 0;
   let currentCard = null;
   let isCardFlipped = false;
@@ -885,6 +891,9 @@
     // Initialize SRS module
     SRS.init();
     applyTheme(SRS.getSetting("theme", "privyetik"));
+    if (window.PrivyetikI18n) {
+      window.PrivyetikI18n.applyLanguage(SRS.getSetting("nativeLanguage", "en"));
+    }
     
     // Initialize Supabase Sync connection
     if (window.SupabaseSync) {
@@ -921,11 +930,22 @@
     updateCategoryDropdowns();
     loadStudySessionSettings();
     setupScrollLoading();
+    if (SRS.getActiveDb() === "expanded" || SRS.getActiveDb() === "example") {
+      SRS.ensureDeckLoaded(SRS.getActiveDb()).then(() => {
+        populateDecksDropdowns();
+        updateCategoryDropdowns();
+        renderDashboard();
+        updateSelectedCategoryMasteryUI();
+        if (views.dictionary.classList.contains("active")) renderDictionary();
+      });
+    }
 
     setupSharedTextHandling();
 
     // Export functions to window so they can be called by placement.js
     window.renderDashboard = renderDashboard;
+    window.startStudySession = startStudySession;
+    window.switchView = switchView;
     window.renderDictionary = renderDictionary;
     window.updateLevelAssessmentUI = updateLevelAssessmentUI;
 
@@ -1054,6 +1074,9 @@
     const hasChangedView = activeViewId !== targetViewId;
     activeViewId = targetViewId;
     setPracticeFocusMode(targetViewId === "study-active");
+    if (targetViewId !== "study-active") {
+      document.body.classList.remove("distraction-free-study");
+    }
 
     if (historyMode === "replace") {
       window.history.replaceState({ privyetikView: targetViewId }, "", window.location.href);
@@ -1290,8 +1313,9 @@
     // Dashboard Deck Switcher
     const dashDbSelect = document.getElementById("dashboard-filter-db");
     if (dashDbSelect) {
-      dashDbSelect.addEventListener("change", (e) => {
+      dashDbSelect.addEventListener("change", async (e) => {
         SRS.setActiveDb(e.target.value);
+        await SRS.ensureDeckLoaded(e.target.value);
         // Sync other dropdowns
         const studyDb = document.getElementById("study-filter-db");
         if (studyDb) studyDb.value = e.target.value;
@@ -1420,6 +1444,9 @@
 
     // Cache updated stats for notifications/service worker
     syncReminderStateToCache();
+    if (window.RoadmapUI && typeof window.RoadmapUI.renderDashboardExtras === "function") {
+      window.RoadmapUI.renderDashboardExtras();
+    }
   }
 
   function renderWeeklyChart() {
@@ -1484,6 +1511,7 @@
     "study-filter-queue",
     "study-deck-size",
     "study-filter-revised",
+    "study-filter-audio-first",
     "study-filter-direction"
   ];
 
@@ -1494,6 +1522,7 @@
     const deckSizeEl = document.getElementById("study-deck-size");
     const revisedEl = document.getElementById("study-filter-revised");
     const directionEl = document.getElementById("study-filter-direction");
+    const audioFirstEl = document.getElementById("study-filter-audio-first");
 
     const settings = {
       category: categoryEl ? categoryEl.value : "all",
@@ -1501,6 +1530,7 @@
       queue: queueEl ? queueEl.value : "due",
       deckSize: deckSizeEl ? deckSizeEl.value : "20",
       revised: revisedEl ? revisedEl.checked : false,
+      audioFirst: audioFirstEl ? audioFirstEl.checked : false,
       direction: directionEl ? directionEl.value : "standard"
     };
     localStorage.setItem("voc_russian_session_settings", JSON.stringify(settings));
@@ -1518,6 +1548,7 @@
       const deckSizeEl = document.getElementById("study-deck-size");
       const revisedEl = document.getElementById("study-filter-revised");
       const directionEl = document.getElementById("study-filter-direction");
+    const audioFirstEl = document.getElementById("study-filter-audio-first");
 
       if (categoryEl && settings.category) {
         categoryEl.value = settings.category;
@@ -1536,6 +1567,9 @@
       }
       if (directionEl && settings.direction) {
         directionEl.value = settings.direction;
+      }
+      if (audioFirstEl && settings.audioFirst !== undefined) {
+        audioFirstEl.checked = Boolean(settings.audioFirst);
       }
       
       updateSelectedCategoryMasteryUI();
@@ -1659,8 +1693,9 @@
     }
 
     // Database Deck Switcher
-    document.getElementById("study-filter-db").addEventListener("change", (e) => {
+    document.getElementById("study-filter-db").addEventListener("change", async (e) => {
       SRS.setActiveDb(e.target.value);
+      await SRS.ensureDeckLoaded(e.target.value);
       // Sync other dropdowns
       document.getElementById("dict-filter-db").value = e.target.value;
       updateCategoryDropdowns();
@@ -1842,6 +1877,7 @@
 
   async function startStudySession(mode, options = {}) {
     if (LearningJourney.readSession(localStorage) && !await window.confirmCustom("Start a new session? Your completed answers are saved, but this will replace your paused session.")) return;
+    await SRS.ensureDeckLoaded(SRS.getActiveDb());
     currentStudyMode = mode;
     
     // Get filter options from DOM
@@ -1852,7 +1888,9 @@
     const onlyRevisedEl = document.getElementById("study-filter-revised");
     const onlyRevised = onlyRevisedEl ? onlyRevisedEl.checked : false;
     const directionEl = document.getElementById("study-filter-direction");
+    const audioFirstEl = document.getElementById("study-filter-audio-first");
     currentStudyReverse = directionEl ? directionEl.value === "reverse" : false;
+    currentStudyAudioFirst = Boolean(audioFirstEl && audioFirstEl.checked && !options.ids);
 
     // Filter cards
     let pool = SRS.getAllWords().filter(w => !SRS.getCardProgress(w.id).hidden);
@@ -1891,6 +1929,9 @@
         const prog = SRS.getCardProgress(w.id);
         return prog.nextReview <= now;
       });
+    } else if (deckTarget === "tricky") {
+      const trickyIds = new Set(SRS.getTrickyCards().map(w => w.id));
+      pool = pool.filter(w => trickyIds.has(w.id));
     } else if (deckTarget === "starred") {
       pool = pool.filter(w => {
         const prog = SRS.getCardProgress(w.id);
@@ -1968,7 +2009,7 @@
     sessionDb = SRS.getActiveDb();
     sessionPurpose = options.purpose || null;
     saveStudyCheckpoint();
-    const label = options.purpose?.type === "mission" ? "Today's mission" : options.purpose?.type === "retry" ? "Focused retry" : deckTarget === "due" ? "Due Review" : deckTarget === "starred" ? "Starred Deck" : "Endless Deck";
+    const label = options.purpose?.type === "mission" ? "Today's mission" : options.purpose?.type === "retry" ? "Focused retry" : deckTarget === "due" ? "Due Review" : deckTarget === "tricky" ? "Tricky Words" : deckTarget === "starred" ? "Starred Deck" : "Endless Deck";
     showStudyStage(mode, label);
     loadCardInSession();
   }
@@ -2025,11 +2066,25 @@
     document.getElementById("study-progress-bar").style.width = progressPercent + "%";
 
     // Stop speaking and audio play
-    if (currentStudyMode !== "writing" && currentStudyMode !== "visual" && !isReverseFlashcardAnswerHidden()) {
+    const shouldAutoSpeak = (currentStudyMode !== "writing" || currentStudyAudioFirst) && currentStudyMode !== "visual" && !isReverseFlashcardAnswerHidden();
+    if (shouldAutoSpeak) {
       // Auto-pronounce Russian word on load
       setTimeout(() => {
         AudioEngine.speak(currentCard.word);
       }, 300);
+    }
+
+    // Update FSRS dynamic interval hints on rating buttons
+    if (typeof SRS.previewIntervals === "function" && (currentStudyMode === "flashcard" || currentStudyMode === "visual")) {
+      const preview = SRS.previewIntervals(currentCard.id);
+      const prefix = currentStudyMode === "visual" ? "visual-score" : "srs-score";
+      const setHint = (id, label, key) => {
+        const sub = document.querySelector(`#${id} span:last-child`);
+        if (sub) sub.innerHTML = `${label} <kbd>${key}</kbd>`;
+      };
+      setHint(`${prefix}-1`, preview.hard.label, "1");
+      setHint(`${prefix}-3`, preview.good.label, "2");
+      setHint(`${prefix}-5`, preview.easy.label, "3");
     }
 
     // Populate mode views
@@ -2078,10 +2133,15 @@
         document.getElementById("fc-word-example-ru-back").innerText = card.exampleRu || "";
         window.setRevealableText("fc-word-example-en-back", "");
       } else {
-        // STANDARD MODE: Front shows Russian word, Back shows translation
+        // STANDARD MODE: Front shows Russian word (or listening cue in audio-first mode), Back shows translation
         document.getElementById("fc-category-front").innerText = card.category;
-        document.getElementById("fc-word-front").innerText = card.accented || card.word;
-        document.getElementById("fc-word-translit-front").innerText = `[${escapeHTML(card.transliteration || "")}]`;
+        if (currentStudyAudioFirst) {
+          document.getElementById("fc-word-front").innerText = "🎧 Listen & recall";
+          document.getElementById("fc-word-translit-front").innerText = "Tap 🔊 to replay, then flip to check";
+        } else {
+          document.getElementById("fc-word-front").innerText = card.accented || card.word;
+          document.getElementById("fc-word-translit-front").innerText = `[${escapeHTML(card.transliteration || "")}]`;
+        }
 
         // Back card details
         document.getElementById("fc-category-back").innerText = card.category;
@@ -2105,7 +2165,8 @@
             }
           );
         }
-        document.getElementById("fc-word-translation-back").innerText = translationText;
+        const fullTranslation = currentStudyAudioFirst ? `${card.accented || card.word} — ${translationText}` : translationText;
+        document.getElementById("fc-word-translation-back").innerText = fullTranslation;
 
         let exampleEnText = card.exampleEn || "";
         if (card.exampleEn) {
@@ -2221,10 +2282,15 @@
       document.getElementById("choice-word").innerText = promptTrans;
       document.getElementById("choice-word-translit").innerText = "";
     } else {
-      // STANDARD MODE: Prompt is a Russian word, user picks the translation
+      // STANDARD MODE: Prompt is a Russian word (or listening cue), user picks the translation
       document.getElementById("choice-category").innerText = currentCard.category;
-      document.getElementById("choice-word").innerText = currentCard.accented || currentCard.word;
-      document.getElementById("choice-word-translit").innerText = `[${currentCard.transliteration || ""}]`;
+      if (currentStudyAudioFirst) {
+        document.getElementById("choice-word").innerText = "🎧 Listen & choose meaning";
+        document.getElementById("choice-word-translit").innerText = "Tap 🔊 to replay";
+      } else {
+        document.getElementById("choice-word").innerText = currentCard.accented || currentCard.word;
+        document.getElementById("choice-word-translit").innerText = `[${currentCard.transliteration || ""}]`;
+      }
     }
 
     // Hide Next button
@@ -2339,6 +2405,12 @@
         }
       });
       AudioEngine.playError();
+    }
+
+    // Reveal Russian word in audio-first listening mode once answered
+    if (currentStudyAudioFirst && !currentStudyReverse && currentCard) {
+      document.getElementById("choice-word").innerText = currentCard.accented || currentCard.word;
+      document.getElementById("choice-word-translit").innerText = `[${currentCard.transliteration || ""}]`;
     }
 
     // Reveal next button
@@ -3008,8 +3080,9 @@
     document.getElementById("dict-filter-level").addEventListener("change", renderDictionary);
 
     // Database Deck Switcher
-    document.getElementById("dict-filter-db").addEventListener("change", (e) => {
+    document.getElementById("dict-filter-db").addEventListener("change", async (e) => {
       SRS.setActiveDb(e.target.value);
+      await SRS.ensureDeckLoaded(e.target.value);
       // Sync other dropdowns
       document.getElementById("study-filter-db").value = e.target.value;
       updateCategoryDropdowns();
@@ -3032,6 +3105,13 @@
     const categoryVal = document.getElementById("dict-filter-category").value;
     const statusVal = document.getElementById("dict-filter-status").value;
     const levelVal = document.getElementById("dict-filter-level").value;
+
+    const activeDbForDict = SRS.getActiveDb();
+    if ((activeDbForDict === "expanded" && !window.expandedVocabulary) || (activeDbForDict === "example" && !window.exampleVocabulary)) {
+      grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--color-text-muted);">Loading vocabulary deck…</div>`;
+      SRS.ensureDeckLoaded(activeDbForDict).then(() => renderDictionary());
+      return;
+    }
 
     let pool = SRS.getAllWords();
     
@@ -3738,6 +3818,9 @@
       nativeLangSelect.value = SRS.getSetting("nativeLanguage", "en");
       nativeLangSelect.addEventListener("change", () => {
         SRS.setSetting("nativeLanguage", nativeLangSelect.value);
+        if (window.PrivyetikI18n) {
+          window.PrivyetikI18n.applyLanguage(nativeLangSelect.value);
+        }
         // Clear cached translations when target language changes
         localStorage.removeItem("voc_translations_cache");
       });
@@ -3759,6 +3842,26 @@
       animationsEnabledCheckbox.checked = SRS.getSetting("animationsEnabled", true);
       animationsEnabledCheckbox.addEventListener("change", () => {
         SRS.setSetting("animationsEnabled", animationsEnabledCheckbox.checked);
+      });
+    }
+
+    const vacationModeCheckbox = document.getElementById("settings-vacation-mode");
+    const freezeStatusEl = document.getElementById("settings-streak-freeze-status");
+    const refreshStreakProtectionUI = () => {
+      if (typeof SRS.getStreakProtectionStatus !== "function") return;
+      const status = SRS.getStreakProtectionStatus();
+      if (vacationModeCheckbox) vacationModeCheckbox.checked = status.vacationMode;
+      if (freezeStatusEl) {
+        const pausedNote = status.vacationMode ? " · Vacation Mode active" : "";
+        freezeStatusEl.textContent = `${status.freezes}/${status.maxFreezes} Streak Freezes earned (earn 1 every 7-day streak)${pausedNote}.`;
+      }
+    };
+    refreshStreakProtectionUI();
+    if (vacationModeCheckbox && typeof SRS.setVacationMode === "function") {
+      vacationModeCheckbox.addEventListener("change", () => {
+        SRS.setVacationMode(vacationModeCheckbox.checked);
+        refreshStreakProtectionUI();
+        renderDashboard();
       });
     }
 
@@ -4709,14 +4812,14 @@
   }
 
   async function openWordDetailsModal(cardId) {
-    // Check if user is logged in first
-    if (!window.SupabaseSync || window.SupabaseSync.connectionState !== "connected" || !window.SupabaseSync.user) {
+    const card = SRS.getWord(cardId);
+    if (!card) return;
+
+    const isSignedIn = Boolean(window.SupabaseSync && window.SupabaseSync.connectionState === "connected" && window.SupabaseSync.user);
+    if (!isSignedIn && (!window.OfflineInflections || typeof window.OfflineInflections.getWordForms !== "function")) {
       openModal("modal-grammar-cta");
       return;
     }
-
-    const card = SRS.getWord(cardId);
-    if (!card) return;
 
     openModal("modal-word-details");
 
@@ -4757,6 +4860,23 @@
     if (inflectionsCache[wordKey]) {
       renderInflections(inflectionsCache[wordKey]);
       return;
+    }
+
+    // Render deterministic offline declension/conjugation immediately when offline or before AI completes
+    if (window.OfflineInflections && typeof window.OfflineInflections.getWordForms === "function") {
+      const offline = window.OfflineInflections.getWordForms(card);
+      if (offline) {
+        loadingEl.style.display = "none";
+        contentEl.style.display = "block";
+        const colsHtml = offline.columns.map(c => `<th style="text-align:left;padding:0.45rem;border-bottom:1px solid var(--border-glass);">${escapeHTML(c)}</th>`).join("");
+        const rowsHtml = offline.rows.map(r => `<tr>${r.map(cell => `<td style="padding:0.45rem;border-bottom:1px solid var(--border-glass);">${escapeHTML(cell)}</td>`).join("")}</tr>`).join("");
+        tablesContainer.innerHTML = `
+          <div style="margin-bottom:0.75rem;color:var(--color-text-muted);font-size:0.85rem;">${escapeHTML(offline.summary)} · <em>Instant offline morphology</em></div>
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;"><thead><tr>${colsHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>
+          ${offline.extra ? `<p style="margin-top:0.75rem;font-size:0.85rem;color:var(--color-text-muted);">${escapeHTML(offline.extra)}</p>` : ""}
+        `;
+        if (!isSignedIn) return;
+      }
     }
 
     try {
@@ -6354,6 +6474,9 @@
     if (dashAvatar && dashText) {
       dashAvatar.textContent = emoji;
       dashText.textContent = speechText;
+      if (window.RoadmapUI && typeof window.RoadmapUI.syncMascotSvg === "function") {
+        window.RoadmapUI.syncMascotSvg(stateType);
+      }
       
       dashAvatar.className = ""; 
       void dashAvatar.offsetWidth; 
@@ -6586,6 +6709,9 @@
   }
 
   function renderStatisticsPage() {
+    if (window.RoadmapUI && typeof window.RoadmapUI.renderStatsEnhancements === "function") {
+      window.RoadmapUI.renderStatsEnhancements();
+    }
     const stats = SRS.getGlobalStats();
     
     const currentStreak = stats.streak || 0;

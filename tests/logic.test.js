@@ -711,3 +711,249 @@ test("VoiceAnswers normalizes spoken choice labels and selects the closest unamb
   assert.equal(matchVoiceOption(["книгу", "книга"], ["книга", "книгу"]), null);
   assert.equal(matchVoiceOption("something unrelated", ["книга", "ручка"]), null);
 });
+
+
+test("FSRS-5 adapts intervals beyond the legacy 14-day ceiling and previews next review labels", () => {
+  const { SRS } = loadSRS();
+  const DAY = 86400000;
+  let now = Date.now();
+
+  // First good review
+  const r1 = SRS.scoreCard("w1", true, "good");
+  assert.equal(r1.newBox, 2);
+  const firstDays = (r1.nextReview - now) / DAY;
+  assert.ok(firstDays >= 2.0 && firstDays <= 4.0, `Expected ~2.4d first Good interval, got ${firstDays}`);
+
+  // Preview mid-progression (well below 365d ceiling) must strictly separate Hard < Good < Easy
+  const midPreview = SRS.previewIntervals("w1");
+  assert.equal(midPreview.hard.label, "1d");
+  assert.ok(midPreview.good.days > firstDays, "Good preview should advance beyond current stability");
+  assert.ok(midPreview.easy.days > midPreview.good.days, "Easy preview should exceed Good preview");
+
+  // Simulate repeated on-time reviews — stability must grow smoothly past 14 days
+  for (let i = 0; i < 4; i++) {
+    const p = SRS.getCardProgress("w1");
+    p.fsrs.lastReview = Date.now() - Math.round(p.fsrs.stability * DAY);
+    p.nextReview = Date.now() - 1000;
+    SRS.scoreCard("w1", true, "good");
+  }
+  const mature = SRS.getCardProgress("w1");
+  assert.equal(mature.box, 5);
+  assert.ok(mature.fsrs.stability > 30, `Expected FSRS stability > 30d after 5 good reviews, got ${mature.fsrs.stability}`);
+
+  const preview = SRS.previewIntervals("w1");
+  assert.equal(preview.hard.label, "1d");
+  assert.ok(preview.good.days >= mature.fsrs.stability);
+  assert.ok(preview.easy.days >= preview.good.days);
+});
+
+test("SRS detects leeches, filters tricky cards, and computes 7-day review forecast", () => {
+  const { SRS } = loadSRS();
+  const DAY = 86400000;
+  for (let i = 0; i < 4; i++) {
+    const p = SRS.getCardProgress("w1");
+    p.nextReview = Date.now() - 1000;
+    SRS.scoreCard("w1", false, "hard");
+  }
+  const prog = SRS.getCardProgress("w1");
+  assert.equal(prog.leech, true);
+  assert.equal(SRS.getLeeches().length, 1);
+  assert.equal(SRS.getTrickyCards().length, 1);
+  assert.equal(SRS.getStatsSummary().leechCount, 1);
+
+  // Schedule card for 2 days from now and verify 7-day forecast bucket
+  prog.nextReview = Date.now() + 2 * DAY;
+  const forecast = SRS.getReviewForecast(7);
+  assert.equal(forecast.length, 7);
+  assert.equal(forecast.reduce((sum, d) => sum + d.count, 0), 1);
+});
+
+test("earned streak freezes auto-bridge a single missed day and vacation mode shifts due dates", () => {
+  const { SRS } = loadSRS();
+  const DAY = 86400000;
+  const stats = SRS.getGlobalStats();
+  const twoDaysAgo = new Date(Date.now() - 2 * DAY);
+  const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  // Seed a 7-day streak with 1 freeze and simulate missing yesterday
+  stats.streak = 7;
+  stats.lastActiveDate = fmt(twoDaysAgo);
+  stats.settings.streakFreezes = 1;
+  SRS.saveToStorage();
+
+  // Re-initialize to trigger checkAndUpdateStreak()
+  SRS.init();
+  assert.equal(SRS.getStatsSummary().streak, 7, "Streak freeze should preserve 7-day streak across 1 missed day");
+  assert.equal(SRS.getStreakProtectionStatus().freezes, 0, "Freeze should be consumed");
+
+  // Vacation mode preserves streak and shifts scheduled reviews forward on resume
+  SRS.scoreCard("w1", true, "good");
+  const beforeVacation = SRS.getCardProgress("w1").nextReview;
+  SRS.setVacationMode(true);
+  // Pretend vacation started 3 days ago
+  SRS.getGlobalStats().settings.vacationStartedAt = Date.now() - 3 * DAY;
+  SRS.setVacationMode(false);
+  const afterVacation = SRS.getCardProgress("w1").nextReview;
+  assert.ok(afterVacation - beforeVacation >= 2.9 * DAY, "Ending vacation mode should shift scheduled reviews forward");
+});
+
+
+test("PrivyetikI18n supports 4 languages, RTL detection, and all 120 Hebrew core word translations", () => {
+  const I18n = require("../js/i18n.js");
+  assert.deepEqual(Object.keys(I18n.STRINGS), ["en", "he", "es", "fr"]);
+  assert.equal(I18n.isRtlLanguage("he"), true);
+  assert.equal(I18n.isRtlLanguage("en"), false);
+  assert.equal(I18n.getOfflineTranslation("v_1", "he"), "שלום (לא רשמי)");
+  assert.equal(I18n.getOfflineTranslation("v_1", "en"), null);
+  for (let i = 1; i <= 120; i++) {
+    assert.ok(I18n.HEBREW_CORE_TRANSLATIONS[`v_${i}`], `Missing Hebrew translation for v_${i}`);
+  }
+});
+
+test("OfflineInflections declines regular/irregular nouns and conjugates Russian verbs", () => {
+  const Inflections = require("../js/inflections_offline.js");
+  assert.equal(Inflections.detectGender("книга"), "feminine");
+  assert.equal(Inflections.detectGender("время"), "neuter");
+  assert.equal(Inflections.detectGender("папа"), "masculine");
+  assert.equal(Inflections.detectGender("ночь"), "feminine");
+
+  const kniga = Inflections.declineNoun("книга");
+  assert.equal(kniga.cases.length, 6);
+  assert.equal(kniga.cases[1].singular, "книги"); // Genitive
+  assert.equal(kniga.cases[3].singular, "книгу"); // Accusative
+
+  const chelovek = Inflections.declineNoun("человек");
+  assert.equal(chelovek.cases[0].plural, "люди");
+  assert.equal(chelovek.cases[1].plural, "людей");
+
+  const govorit = Inflections.conjugateVerb("говорить");
+  assert.equal(govorit.present[0].form, "говорю");
+  assert.equal(govorit.present[5].form, "говорят");
+
+  const forms = Inflections.getWordForms({ word: "вода", pos: "noun" });
+  assert.equal(forms.pos, "noun");
+  assert.equal(forms.rows.length, 6);
+});
+
+test("StressDrill locates stressed vowels, detects akanie/ikanie, and grades taps", () => {
+  const StressDrill = require("../js/stress_drill.js");
+  const analyzed = StressDrill.analyzeWord({ id: "s1", word: "молоко", accented: "молоко́", translation: "milk" });
+  assert.ok(analyzed);
+  assert.equal(analyzed.stressedIndex, 5);
+  assert.equal(analyzed.stressedChar, "о");
+  assert.ok(analyzed.reductionHints.some(h => h.includes("akanie")));
+
+  const ok = StressDrill.checkTap(analyzed, 5);
+  assert.equal(ok.correct, true);
+  const bad = StressDrill.checkTap(analyzed, 1);
+  assert.equal(bad.correct, false);
+
+  const yoWord = StressDrill.analyzeWord({ id: "s2", word: "зелёный", accented: "зелёный", translation: "green" });
+  assert.equal(yoWord.stressedChar, "ё");
+});
+
+test("ContextCloze creates 4-choice Russian sentence blanks using example sentences", () => {
+  const ContextCloze = require("../js/cloze.js");
+  const pool = [
+    { id: "v_33", word: "Вода", accented: "Вода́", pos: "noun", translation: "Water", exampleRu: "Дайте мне стакан воды, пожалуйста.", exampleEn: "Give me a glass of water, please." },
+    { id: "v_32", word: "Книга", pos: "noun", translation: "Book" },
+    { id: "v_28", word: "Дом", pos: "noun", translation: "House" },
+    { id: "v_105", word: "Хлеб", pos: "noun", translation: "Bread" }
+  ];
+  const item = ContextCloze.createItem(pool[0], pool);
+  assert.ok(item);
+  assert.equal(item.answer, "воды");
+  assert.equal(item.maskedSentence.includes("_____"), true);
+  assert.equal(item.choices.length, 4);
+  assert.equal(item.choices.includes("воды"), true);
+  assert.equal(new Set(item.choices).size, 4);
+});
+
+test("GuidedCurriculum maps all 678 expanded categories and links 12 valid A1-B1 units", () => {
+  const Curriculum = require("../js/curriculum.js");
+  const Stories = require("../js/stories.js");
+  const GrammarCatalog = require("../js/grammar_topics.js");
+
+  const context = { window: {} }; context.window = context;
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync("js/db_expanded.js", "utf8"), context);
+  const mapped = new Set(context.window.expandedVocabulary.map(w => Curriculum.normalizeCategory(w.category)));
+  assert.ok(mapped.size >= 12 && mapped.size <= 24, `Expected 12-24 canonical topics, got ${mapped.size}`);
+
+  assert.equal(Curriculum.UNITS.length, 12);
+  const topicIds = new Set(GrammarCatalog.topics.map(t => t.id));
+  const storyIds = new Set(Stories.STORIES.map(s => s.id));
+  Curriculum.UNITS.forEach(unit => {
+    assert.ok(unit.wordIds.length === 10);
+    unit.grammarTopicIds.forEach(id => assert.ok(topicIds.has(id), `Invalid grammar topic ${id} in ${unit.id}`));
+    assert.ok(storyIds.has(unit.storyId), `Missing story ${unit.storyId} in ${unit.id}`);
+  });
+
+  const prog = Curriculum.getUnitProgress(Curriculum.UNITS[0], { v_1: { correctCount: 1 } }, {}, { story_morning_coffee: { completedAt: Date.now() } });
+  assert.ok(prog.percent > 0 && prog.percent < 100);
+});
+
+test("RussianStories ships 12 graded stories A1-B1 without disturbing RussianChallenges", () => {
+  const Stories = require("../js/stories.js");
+  assert.equal(Stories.STORIES.length, 12);
+  for (const level of ["A1", "A2", "B1"]) {
+    assert.ok(Stories.getByLevel(level).length >= 3, `Expected stories for level ${level}`);
+  }
+  Stories.STORIES.forEach(story => {
+    assert.ok(story.lines.length >= 3);
+    assert.ok(story.glossary.length >= 4);
+    assert.ok(story.questions.length >= 2);
+    story.questions.forEach(q => {
+      assert.equal(q.choices.filter(c => c === q.answer).length, 1);
+    });
+  });
+});
+
+test("RoleplayEngine provides 6 scenarios with offline partner replies and recasts", () => {
+  const Roleplay = require("../js/roleplay.js");
+  assert.equal(Roleplay.SCENARIOS.length, 6);
+  const reply = Roleplay.generateOfflineReply("cafe", "Можно кофе с молоком, пожалуйста?", 0);
+  assert.ok(reply.replyRu && reply.replyTranslation);
+  assert.ok(Array.isArray(reply.suggestedReplies) && reply.suggestedReplies.length >= 2);
+
+  const englishInput = Roleplay.generateOfflineReply("cafe", "hello coffee", 0);
+  assert.ok(englishInput.feedback.includes("Cyrillic"));
+});
+
+test("RussianTextImporter tokenizes Cyrillic text, classifies known vs new words, and computes coverage", () => {
+  const Importer = require("../js/text_importer.js");
+  const vocab = [
+    { id: "v_1", word: "Привет", translation: "Hello" },
+    { id: "v_33", word: "Вода", translation: "Water" }
+  ];
+  const progress = { v_1: { box: 4, correctCount: 3 } };
+  const analysis = Importer.analyzeText("Привет! Мне нужна холодная вода сейчас.", vocab, progress);
+  assert.equal(analysis.knownCount, 1);
+  assert.ok(analysis.newCount >= 3);
+  assert.ok(analysis.coveragePct > 0 && analysis.coveragePct < 100);
+  assert.ok(analysis.words.every(w => w.contextSentence.length > 0));
+});
+
+test("PrivyetikTelemetry strips PII/learner-content keys and deduplicates events", () => {
+  const Telemetry = require("../js/telemetry.js");
+  Telemetry.resetSessionDedupe();
+  const captured = [];
+  globalThis.gtag = (type, name, params) => captured.push({ type, name, params });
+  try {
+    Telemetry.track("study_session_completed", {
+      mode: "flashcard",
+      count: 10,
+      word: "секрет",
+      email: "user@example.com",
+      sentence: "private text"
+    }, "sess_1");
+    Telemetry.track("study_session_completed", { mode: "flashcard", count: 10 }, "sess_1"); // Duplicate
+    assert.equal(captured.length, 1);
+    assert.equal(captured[0].params.mode, "flashcard");
+    assert.equal(captured[0].params.word, undefined);
+    assert.equal(captured[0].params.email, undefined);
+    assert.equal(captured[0].params.sentence, undefined);
+  } finally {
+    delete globalThis.gtag;
+  }
+});
