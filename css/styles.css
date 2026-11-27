@@ -5875,3 +5875,13 @@ body.distraction-free-study main {
 .importer-word-pill.status-known { background: var(--color-success-glow); border-color: var(--color-success); }
 .importer-word-pill.status-learning { background: var(--color-primary-glow); border-color: var(--color-primary); }
 .importer-word-pill.status-new { background: var(--color-error-glow); border-color: var(--color-error); }
+
+.dict-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0 0.9rem;
+  padding: 0 0.2rem;
+}

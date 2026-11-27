@@ -1,5 +1,5 @@
 // Privyetik Progressive Web App Service Worker
-const CACHE_NAME = "voc-russian-cache-v66";
+const CACHE_NAME = "voc-russian-cache-v67";
 const MEDIA_CACHE_NAME = "voc-russian-media-v1";
 const MAX_MEDIA_CACHE_ENTRIES = 150;
 const ASSETS_TO_CACHE = [
@@ -9,11 +9,11 @@ const ASSETS_TO_CACHE = [
   "./logo.jpeg",
   "./privacy.html",
   "./delete-account.html",
-  "./css/styles.css?v=51",
+  "./css/styles.css?v=52",
   "./js/config.js",
   "./js/network.js?v=1",
   "./js/build-info.js",
-  "./js/app.js?v=10",
+  "./js/app.js?v=11",
   "./js/audio.js",
   "./js/audio_manifest.js",
   "./js/speech.js",
@@ -31,7 +31,7 @@ const ASSETS_TO_CACHE = [
   "./js/curriculum.js",
   "./js/roleplay.js",
   "./js/text_importer.js",
-  "./js/srs.js?v=3",
+  "./js/srs.js?v=4",
   "./js/learning_journey.js?v=1",
   "./js/challenges.js?v=1",
   "./js/journey_ui.js?v=1",

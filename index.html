@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Privyetik - Learn Russian</title>
   <meta name="description" content="A premium, local language learning app to master Russian grammar case system, alphabet, and vocabulary.">
-  <link rel="stylesheet" href="css/styles.css?v=51">
+  <link rel="stylesheet" href="css/styles.css?v=52">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f19">
   
@@ -1005,6 +1005,7 @@
             <select id="dict-filter-status" class="filter-select">
               <option value="all">All Words</option>
               <option value="due">Due Review</option>
+              <option value="tricky">Tricky / Missed</option>
               <option value="starred">Starred ★</option>
               <option value="box1">Box 1 (New)</option>
               <option value="box2">Box 2 (Familiar)</option>
@@ -1026,6 +1027,36 @@
               <option value="C2">C2 - Proficiency</option>
             </select>
           </div>
+
+          <div id="dict-advanced-pos" class="form-group dict-advanced-filter" style="margin-bottom: 0;">
+            <label for="dict-filter-pos" style="font-size:0.75rem; font-weight:600; color:var(--color-text-muted);">Part of Speech</label>
+            <select id="dict-filter-pos" class="filter-select">
+              <option value="all">All Types</option>
+              <option value="noun">Nouns</option>
+              <option value="verb">Verbs</option>
+              <option value="adjective">Adjectives</option>
+              <option value="adverb">Adverbs</option>
+              <option value="phrase">Phrases</option>
+              <option value="pronoun">Pronouns</option>
+              <option value="numeral">Numerals</option>
+            </select>
+          </div>
+
+          <div id="dict-advanced-sort" class="form-group dict-advanced-filter" style="margin-bottom: 0;">
+            <label for="dict-filter-sort" style="font-size:0.75rem; font-weight:600; color:var(--color-text-muted);">Sort By</label>
+            <select id="dict-filter-sort" class="filter-select">
+              <option value="starred">Starred First (A–Z)</option>
+              <option value="alpha">Alphabetical (А–Я)</option>
+              <option value="level">CEFR Level (A1–C2)</option>
+              <option value="mastery">Mastery (Box 1–5)</option>
+              <option value="tricky">Most Tricky First</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dict-results-bar" class="dict-results-bar">
+          <span id="dict-results-count" class="journey-muted">0 words</span>
+          <button type="button" id="dict-study-filtered-btn" class="btn btn-secondary btn-sm" hidden>Study filtered words →</button>
         </div>
 
         <!-- Word Grid -->
@@ -2980,7 +3011,7 @@
   <script src="js/curriculum.js"></script>
   <script src="js/roleplay.js"></script>
   <script src="js/text_importer.js"></script>
-  <script src="js/srs.js?v=3"></script>
+  <script src="js/srs.js?v=4"></script>
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/voice_answers.js"></script>
@@ -2993,6 +3024,6 @@
   <script src="js/challenges.js?v=1"></script>
   <script src="js/journey_ui.js?v=1"></script>
   <script src="js/roadmap_ui.js?v=1"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

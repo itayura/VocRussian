@@ -1181,32 +1181,32 @@
   // --- EXPANSION HELPERS & PAGINATION ---
   function updateCategoryDropdowns() {
     const allWords = SRS.getAllWords();
-    const categories = new Set();
+    const categoryCounts = new Map();
     allWords.forEach(w => {
-      if (w.category) categories.add(w.category);
+      if (w.category) categoryCounts.set(w.category, (categoryCounts.get(w.category) || 0) + 1);
     });
-    
-    const sortedCategories = Array.from(categories).sort();
-    
-    // Populate Study Select Category filter
-    const studySelect = document.getElementById("study-filter-category");
-    studySelect.innerHTML = `<option value="all">All Categories</option>`;
-    sortedCategories.forEach(cat => {
-      const option = document.createElement("option");
-      option.value = cat;
-      option.innerText = cat;
-      studySelect.appendChild(option);
-    });
-    
-    // Populate Dictionary Category filter
-    const dictSelect = document.getElementById("dict-filter-category");
-    dictSelect.innerHTML = `<option value="all">All Categories</option>`;
-    sortedCategories.forEach(cat => {
-      const option = document.createElement("option");
-      option.value = cat;
-      option.innerText = cat;
-      dictSelect.appendChild(option);
-    });
+    const sortedCategories = Array.from(categoryCounts.keys()).sort();
+
+    const fillSelect = (selectEl) => {
+      if (!selectEl) return;
+      const prev = selectEl.value;
+      const frag = document.createDocumentFragment();
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = `All Categories (${allWords.length})`;
+      frag.appendChild(allOpt);
+      sortedCategories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} (${categoryCounts.get(cat)})`;
+        frag.appendChild(opt);
+      });
+      selectEl.replaceChildren(frag);
+      if (prev && categoryCounts.has(prev)) selectEl.value = prev;
+    };
+
+    fillSelect(document.getElementById("study-filter-category"));
+    fillSelect(document.getElementById("dict-filter-category"));
   }
 
   let dictCurrentPage = 1;
@@ -1353,7 +1353,8 @@
       allWords = (JSON.parse(localStorage.getItem("voc_russian_custom")) || []).filter(w => (w.deckId || "custom") === activeDb);
     }
 
-    allWords = allWords.filter(w => !SRS.getCardProgress(w.id).hidden);
+    const peek = typeof SRS.peekCardProgress === "function" ? (id) => SRS.peekCardProgress(id) : (id) => SRS.getCardProgress(id);
+    allWords = allWords.filter(w => !peek(w.id).hidden);
 
     if (category && category !== "all") {
       allWords = allWords.filter(w => w.category === category);
@@ -1367,7 +1368,7 @@
     let maxWeight = allWords.length * 4;
 
     allWords.forEach(w => {
-      const prog = SRS.getCardProgress(w.id);
+      const prog = peek(w.id);
       totalWeight += Math.max(0, (prog.box || 1) - 1);
     });
 
@@ -3070,14 +3071,31 @@
     });
     document.getElementById("dict-clear-filters-btn").addEventListener("click", () => {
       document.getElementById("dict-search").value = "";
-      ["dict-filter-category", "dict-filter-status", "dict-filter-level"].forEach(id => document.getElementById(id).value = "all");
+      ["dict-filter-category", "dict-filter-status", "dict-filter-level", "dict-filter-pos"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "all";
+      });
+      const sortEl = document.getElementById("dict-filter-sort");
+      if (sortEl) sortEl.value = "starred";
       renderDictionary();
       document.getElementById("dict-search").focus();
     });
-    document.getElementById("dict-search").addEventListener("input", renderDictionary);
-    document.getElementById("dict-filter-category").addEventListener("change", renderDictionary);
-    document.getElementById("dict-filter-status").addEventListener("change", renderDictionary);
-    document.getElementById("dict-filter-level").addEventListener("change", renderDictionary);
+    let dictSearchTimer = null;
+    document.getElementById("dict-search").addEventListener("input", () => {
+      clearTimeout(dictSearchTimer);
+      dictSearchTimer = setTimeout(renderDictionary, 120);
+    });
+    ["dict-filter-category", "dict-filter-status", "dict-filter-level", "dict-filter-pos", "dict-filter-sort"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", renderDictionary);
+    });
+    const studyFilteredBtn = document.getElementById("dict-study-filtered-btn");
+    if (studyFilteredBtn) {
+      studyFilteredBtn.addEventListener("click", () => {
+        if (!dictFilteredPool.length) return;
+        startStudySession("flashcard", { ids: dictFilteredPool.slice(0, 20).map(w => w.id) });
+      });
+    }
 
     // Database Deck Switcher
     document.getElementById("dict-filter-db").addEventListener("change", async (e) => {
@@ -3091,76 +3109,125 @@
     });
   }
 
+  function normalizeDictQuery(value) {
+    return String(value || "").normalize("NFC").replace(/\u0301/g, "").toLowerCase().replace(/ё/g, "е").trim();
+  }
+
   function renderDictionary() {
-    const filterCount = ["dict-filter-category", "dict-filter-status", "dict-filter-level"].filter(id => document.getElementById(id).value !== "all").length;
+    const filterIds = ["dict-filter-category", "dict-filter-status", "dict-filter-level", "dict-filter-pos"];
+    const filterCount = filterIds.filter(id => {
+      const el = document.getElementById(id);
+      return el && el.value !== "all";
+    }).length;
     document.getElementById("dict-filter-count").textContent = filterCount ? `(${filterCount} active)` : "";
     const grid = document.getElementById("dict-words-grid");
     const emptyState = document.getElementById("dict-empty-state");
-    
+    const resultsCountEl = document.getElementById("dict-results-count");
+    const studyFilteredBtn = document.getElementById("dict-study-filtered-btn");
+
     grid.innerHTML = "";
     dictCurrentPage = 1;
-    
-    // Inputs
-    const searchVal = document.getElementById("dict-search").value.toLowerCase().trim();
+
+    const searchVal = normalizeDictQuery(document.getElementById("dict-search").value);
     const categoryVal = document.getElementById("dict-filter-category").value;
     const statusVal = document.getElementById("dict-filter-status").value;
     const levelVal = document.getElementById("dict-filter-level").value;
+    const posEl = document.getElementById("dict-filter-pos");
+    const posVal = posEl ? posEl.value : "all";
+    const sortEl = document.getElementById("dict-filter-sort");
+    const sortVal = sortEl ? sortEl.value : "starred";
 
     const activeDbForDict = SRS.getActiveDb();
     if ((activeDbForDict === "expanded" && !window.expandedVocabulary) || (activeDbForDict === "example" && !window.exampleVocabulary)) {
       grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--color-text-muted);">Loading vocabulary deck…</div>`;
-      SRS.ensureDeckLoaded(activeDbForDict).then(() => renderDictionary());
+      SRS.ensureDeckLoaded(activeDbForDict).then(() => {
+        updateCategoryDropdowns();
+        renderDictionary();
+      });
       return;
     }
 
-    let pool = SRS.getAllWords();
-    
-    // Exclude hidden cards (soft-deleted default cards)
-    pool = pool.filter(w => !SRS.getCardProgress(w.id).hidden);
+    const peek = typeof SRS.peekCardProgress === "function" ? (id) => SRS.peekCardProgress(id) : (id) => SRS.getCardProgress(id);
+    const rawAll = SRS.getAllWords();
+    let pool = rawAll.filter(w => !peek(w.id).hidden);
+    const totalVisibleInDeck = pool.length;
 
-    // Apply search filter
     if (searchVal) {
-      pool = pool.filter(w => 
-        w.word.toLowerCase().includes(searchVal) || 
-        w.translation.toLowerCase().includes(searchVal) || 
-        (w.transliteration && w.transliteration.toLowerCase().includes(searchVal))
-      );
+      const nativeLang = SRS.getSetting("nativeLanguage", "en");
+      const getHe = window.PrivyetikI18n?.getOfflineTranslation;
+      pool = pool.filter(w => {
+        const wNorm = normalizeDictQuery(w.word);
+        const tNorm = normalizeDictQuery(w.translation);
+        const trNorm = w.transliteration ? normalizeDictQuery(w.transliteration) : "";
+        if (wNorm.includes(searchVal) || tNorm.includes(searchVal) || trNorm.includes(searchVal)) return true;
+        if (nativeLang === "he" && getHe) {
+          const he = getHe(w.id, "he");
+          if (he && he.toLowerCase().includes(searchVal)) return true;
+        }
+        return false;
+      });
     }
 
-    // Apply category filter
     if (categoryVal !== "all") {
       pool = pool.filter(w => w.category === categoryVal);
     }
 
-    // Apply CEFR level filter
     if (levelVal !== "all") {
       pool = pool.filter(w => SRS.getWordLevel(w) === levelVal);
     }
 
-    // Apply status filter
+    if (posVal !== "all") {
+      pool = pool.filter(w => String(w.pos || "").toLowerCase() === posVal);
+    }
+
     if (statusVal !== "all") {
       if (statusVal === "due") {
         const now = Date.now();
-        pool = pool.filter(w => SRS.getCardProgress(w.id).nextReview <= now);
+        pool = pool.filter(w => peek(w.id).nextReview <= now);
+      } else if (statusVal === "tricky") {
+        const trickyIds = new Set(SRS.getTrickyCards ? SRS.getTrickyCards().map(w => w.id) : []);
+        pool = pool.filter(w => trickyIds.has(w.id));
       } else if (statusVal === "starred") {
-        pool = pool.filter(w => SRS.getCardProgress(w.id).starred);
+        pool = pool.filter(w => peek(w.id).starred);
       } else if (statusVal.startsWith("box")) {
         const targetBox = parseInt(statusVal.replace("box", ""), 10);
-        pool = pool.filter(w => SRS.getCardProgress(w.id).box === targetBox);
+        pool = pool.filter(w => peek(w.id).box === targetBox);
       }
     }
 
-    // Sorting: star status first, then alphabetical
+    const levelRank = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
     pool.sort((a, b) => {
-      const aStarred = SRS.getCardProgress(a.id).starred ? 1 : 0;
-      const bStarred = SRS.getCardProgress(b.id).starred ? 1 : 0;
-      if (aStarred !== bStarred) {
-        return bStarred - aStarred; // Starred first
+      if (sortVal === "alpha") return a.word.localeCompare(b.word, "ru");
+      if (sortVal === "level") {
+        const diff = (levelRank[SRS.getWordLevel(a)] || 9) - (levelRank[SRS.getWordLevel(b)] || 9);
+        return diff !== 0 ? diff : a.word.localeCompare(b.word, "ru");
       }
-      return a.word.localeCompare(b.word);
+      if (sortVal === "mastery") {
+        const diff = (peek(a.id).box || 1) - (peek(b.id).box || 1);
+        return diff !== 0 ? diff : a.word.localeCompare(b.word, "ru");
+      }
+      if (sortVal === "tricky") {
+        const aWrong = peek(a.id).wrongCount || 0;
+        const bWrong = peek(b.id).wrongCount || 0;
+        if (aWrong !== bWrong) return bWrong - aWrong;
+        return a.word.localeCompare(b.word, "ru");
+      }
+      const aStarred = peek(a.id).starred ? 1 : 0;
+      const bStarred = peek(b.id).starred ? 1 : 0;
+      if (aStarred !== bStarred) return bStarred - aStarred;
+      return a.word.localeCompare(b.word, "ru");
     });
 
     dictFilteredPool = pool;
+
+    if (resultsCountEl) {
+      resultsCountEl.textContent = pool.length === totalVisibleInDeck
+        ? `${totalVisibleInDeck.toLocaleString()} words`
+        : `Showing ${pool.length.toLocaleString()} of ${totalVisibleInDeck.toLocaleString()} words`;
+    }
+    if (studyFilteredBtn) {
+      studyFilteredBtn.hidden = pool.length === 0 || (pool.length === totalVisibleInDeck && !searchVal && filterCount === 0);
+    }
 
     if (dictFilteredPool.length === 0) {
       grid.style.display = "none";
@@ -3182,10 +3249,12 @@
     if (start >= dictFilteredPool.length) return;
 
     const nativeLang = SRS.getSetting("nativeLanguage", "en");
+    const peek = typeof SRS.peekCardProgress === "function" ? (id) => SRS.peekCardProgress(id) : (id) => SRS.getCardProgress(id);
+    const fragment = document.createDocumentFragment();
 
     for (let i = start; i < end; i++) {
       const card = dictFilteredPool[i];
-      const prog = SRS.getCardProgress(card.id);
+      const prog = peek(card.id);
       
       const cardEl = document.createElement("div");
       cardEl.className = "card vocab-card";
@@ -3278,7 +3347,7 @@
 
       // Speak text trigger
       cardEl.querySelector(".word-speak-icon").addEventListener("click", () => {
-        AudioEngine.speak(card.word);
+        AudioEngine.speak(card.word, 1.0, card.id);
       });
 
       // Toggle Star
@@ -3318,9 +3387,10 @@
         }
       });
 
-      grid.appendChild(cardEl);
+      fragment.appendChild(cardEl);
     }
-    
+    grid.appendChild(fragment);
+
     dictCurrentPage++;
   }
 

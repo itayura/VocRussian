@@ -957,3 +957,45 @@ test("PrivyetikTelemetry strips PII/learner-content keys and deduplicates events
     delete globalThis.gtag;
   }
 });
+
+
+test("SRS.peekCardProgress reads defaults without bloating cardProgress storage", () => {
+  const { SRS } = loadSRS();
+  const beforeKeys = Object.keys(SRS.getCardProgressMap()).length;
+  assert.equal(beforeKeys, 0);
+
+  const peeked = SRS.peekCardProgress("unseen_999");
+  assert.equal(peeked.box, 1);
+  assert.equal(peeked.starred, false);
+  SRS.getDueCards();
+  SRS.getStatsSummary();
+  SRS.getReviewForecast(7);
+  SRS.getTrickyCards();
+  SRS.getLeeches();
+
+  assert.equal(Object.keys(SRS.getCardProgressMap()).length, 0, "Read-only SRS queries must not allocate empty progress rows");
+});
+
+test("optimized expanded and example decks have explicit CEFR levels, canonical categories, and 100% multi-syllable stress marks", () => {
+  const ctx = { window: {} }; ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync("js/db_expanded.js", "utf8"), ctx);
+  vm.runInContext(fs.readFileSync("js/db_example.js", "utf8"), ctx);
+
+  assert.equal(ctx.window.expandedVocabulary.length, 3376);
+  const expCats = new Set();
+  for (const w of ctx.window.expandedVocabulary) {
+    assert.ok(["A1", "A2", "B1", "B2", "C1", "C2"].includes(w.level), `Missing explicit level on ${w.id}`);
+    expCats.add(w.category);
+    if (/[аеёиоуыэюя].*[аеёиоуыэюя]/i.test(w.word)) {
+      assert.ok(/\u0301|ё/i.test(w.accented), `Missing stress mark on expanded ${w.id}:${w.word}`);
+    }
+  }
+  assert.ok(expCats.size <= 24, `Expected <= 24 canonical expanded categories, got ${expCats.size}`);
+
+  for (const w of ctx.window.exampleVocabulary) {
+    if (/[аеёиоуыэюя].*[аеёиоуыэюя]/i.test(w.word)) {
+      assert.ok(/\u0301|ё/i.test(w.accented), `Missing stress mark on example ${w.id}:${w.word}`);
+    }
+  }
+});

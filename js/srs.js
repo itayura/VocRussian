@@ -120,6 +120,14 @@
 
   // State caches
   let cardProgress = {};
+  let overridesCache = null;
+  function getOverridesCached() {
+    if (overridesCache === null) {
+      try { overridesCache = JSON.parse(localStorage.getItem("voc_russian_overrides")) || {}; } catch { overridesCache = {}; }
+    }
+    return overridesCache;
+  }
+  function invalidateOverridesCache() { overridesCache = null; }
   let customWords = [];
   let globalStats = {
     xp: 0,
@@ -379,6 +387,20 @@
       return "A1";
     },
 
+    // Read-only progress lookup that never allocates/bloats cardProgress for unseen cards
+    peekCardProgress: function (id) {
+      if (cardProgress[id]) return cardProgress[id];
+      return {
+        id: id,
+        box: 1,
+        nextReview: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        starred: false,
+        hidden: false
+      };
+    },
+
     // Get progress details for a card
     getCardProgress: function (id) {
       if (!cardProgress[id]) {
@@ -404,8 +426,8 @@
       const now = Date.now();
       const all = this.getAllWords();
       return all.filter(word => {
-        const prog = this.getCardProgress(word.id);
-        return prog.nextReview <= now;
+        const prog = this.peekCardProgress(word.id);
+        return !prog.hidden && prog.nextReview <= now;
       });
     },
 
@@ -560,6 +582,7 @@
         updatedAt: Date.now() 
       };
       localStorage.setItem("voc_russian_overrides", JSON.stringify(overrides));
+      invalidateOverridesCache();
       triggerBgPush("word", id, overrides[id]);
       return true;
     },
@@ -676,7 +699,7 @@
 
     // 7-day upcoming review workload forecast
     getReviewForecast: function (days = 7, now = Date.now()) {
-      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      const allWords = this.getAllWords().filter(w => !this.peekCardProgress(w.id).hidden);
       const startOfToday = new Date(now);
       startOfToday.setHours(0, 0, 0, 0);
       const buckets = [];
@@ -689,7 +712,7 @@
         });
       }
       allWords.forEach(w => {
-        const prog = this.getCardProgress(w.id);
+        const prog = this.peekCardProgress(w.id);
         const seen = (prog.correctCount || 0) + (prog.wrongCount || 0) > 0;
         if (!seen) return; // Forecast tracks scheduled reviews, not unseen backlog
         const dueAt = prog.nextReview || now;
@@ -705,9 +728,9 @@
 
     // Cards repeatedly lapsed ("leeches") or recently missed
     getTrickyCards: function () {
-      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      const allWords = this.getAllWords().filter(w => !this.peekCardProgress(w.id).hidden);
       return allWords.filter(w => {
-        const p = this.getCardProgress(w.id);
+        const p = this.peekCardProgress(w.id);
         const events = Array.isArray(p.reviewEvents) ? p.reviewEvents : [];
         const lastWrong = events.length > 0 && events[events.length - 1].correct === false;
         const lapses = p.fsrs?.lapses ?? p.wrongCount ?? 0;
@@ -716,9 +739,9 @@
     },
 
     getLeeches: function (threshold = LEECH_LAPSE_THRESHOLD) {
-      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      const allWords = this.getAllWords().filter(w => !this.peekCardProgress(w.id).hidden);
       return allWords.filter(w => {
-        const p = this.getCardProgress(w.id);
+        const p = this.peekCardProgress(w.id);
         const lapses = p.fsrs?.lapses ?? p.wrongCount ?? 0;
         return Boolean(p.leech || lapses >= threshold);
       });
@@ -774,19 +797,19 @@
 
     // Get stats summary
     getStatsSummary: function () {
-      const allWords = this.getAllWords().filter(w => !this.getCardProgress(w.id).hidden);
+      const allWords = this.getAllWords().filter(w => !this.peekCardProgress(w.id).hidden);
       const boxCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       let starredCount = 0;
       let leechCount = 0;
 
       allWords.forEach(w => {
-        const prog = this.getCardProgress(w.id);
+        const prog = this.peekCardProgress(w.id);
         boxCounts[prog.box] = (boxCounts[prog.box] || 0) + 1;
         if (prog.starred) starredCount++;
         if (prog.leech || ((prog.fsrs?.lapses ?? prog.wrongCount ?? 0) >= LEECH_LAPSE_THRESHOLD)) leechCount++;
       });
 
-      const rawDueCount = this.getDueCards().filter(w => !this.getCardProgress(w.id).hidden).length;
+      const rawDueCount = this.getDueCards().length;
       const dueCap = this.getSetting("dueCap", 20);
       const dueCount = Math.min(rawDueCount, dueCap);
       const protection = this.getStreakProtectionStatus();
@@ -832,6 +855,7 @@
       localStorage.removeItem(STORAGE_KEYS.CUSTOM_WORDS);
       localStorage.removeItem(STORAGE_KEYS.GLOBAL_STATS);
       localStorage.removeItem("voc_russian_overrides");
+      invalidateOverridesCache();
       localStorage.removeItem("voc_russian_deleted_custom_ids");
       localStorage.removeItem("voc_russian_grammar_progress");
       localStorage.removeItem("voc_grammar_progress");
@@ -903,6 +927,7 @@
         globalStats = data.stats;
         globalStats.settings = isRecord(globalStats.settings) ? globalStats.settings : {};
         localStorage.setItem("voc_russian_overrides", JSON.stringify(data.overrides || {}));
+        invalidateOverridesCache();
         localStorage.setItem("voc_russian_grammar_progress", JSON.stringify(data.grammarProgress || {}));
         if (window.GrammarManager) window.GrammarManager.loadFromStorage();
 
@@ -1055,13 +1080,9 @@
   const origGetAllWords = SRS.getAllWords;
   SRS.getAllWords = function() {
     const words = origGetAllWords.call(this);
-    const overrides = JSON.parse(localStorage.getItem("voc_russian_overrides")) || {};
-    return words.map(w => {
-      if (overrides[w.id]) {
-        return { ...w, ...overrides[w.id] };
-      }
-      return w;
-    });
+    const overrides = getOverridesCached();
+    if (!overrides || Object.keys(overrides).length === 0) return words;
+    return words.map(w => (overrides[w.id] ? { ...w, ...overrides[w.id] } : w));
   };
 
   // Add getter/setter API for SupabaseSync
@@ -1088,6 +1109,7 @@
     }
     if (overrides) {
       localStorage.setItem("voc_russian_overrides", JSON.stringify(overrides));
+      invalidateOverridesCache();
     }
     saveToStorage();
   };

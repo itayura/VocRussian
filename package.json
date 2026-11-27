@@ -10,6 +10,7 @@
     "test:logic": "node tests/logic.test.js",
     "test:preflight": "node scripts/release-preflight.js",
     "content:validate": "node scripts/validate-content.js",
+    "vocab:optimize": "node scripts/optimize-vocab-data.js",
     "media:upload": "node scripts/upload-media-supabase.js",
     "build:info": "node scripts/write-build-info.js",
     "visual:plan": "node scripts/plan-visual-generation.js --deck expanded",
